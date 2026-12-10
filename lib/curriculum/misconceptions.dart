@@ -25,16 +25,16 @@ final List<Misconception> _all = [
     () => tr('Thinks a bigger bottom number means a bigger fraction',
         'सोचता है कि नीचे की बड़ी संख्या मतलब बड़ा भिन्न'),
     () => tr(
-        'More cuts make smaller pieces! Look: eighths are smaller than quarters.',
-        'ज़्यादा कट से टुकड़े छोटे होते हैं! देखो: आठवाँ भाग चौथाई से छोटा है।'),
+        'More cuts make smaller pieces! A bigger denominator means smaller pieces: eighths are smaller than quarters.',
+        'ज़्यादा कट से टुकड़े छोटे होते हैं! बड़ा हर मतलब छोटे टुकड़े: आठवाँ भाग चौथाई से छोटा है।'),
   ),
   Misconception(
     'MC2',
     () => tr('Adds tops and bottoms (1/3 + 1/4 = 2/7)',
         'ऊपर-ऊपर और नीचे-नीचे जोड़ता है (1/3 + 1/4 = 2/7)'),
     () => tr(
-        'Look at the bar: 2/7 is even less than 1/3 on its own. Adding can\'t make it smaller! Cut both into the same piece size first.',
-        'पट्टी देखो: 2/7 तो अकेले 1/3 से भी छोटा है। जोड़ने से कम नहीं हो सकता! पहले दोनों को एक जैसे टुकड़ों में काटो।'),
+        'Look at the bar: 2/7 is even less than 1/3 on its own. Adding can\'t make it smaller! The denominators are piece sizes, so don\'t add them: make them the same first.',
+        'पट्टी देखो: 2/7 तो अकेले 1/3 से भी छोटा है। जोड़ने से कम नहीं हो सकता! हर टुकड़ों का आकार है, उन्हें मत जोड़ो: पहले उन्हें एक जैसा बनाओ।'),
   ),
   Misconception(
     'MC3',
@@ -113,8 +113,8 @@ final List<Misconception> _all = [
     () => tr('Compares fractions by the top number only, ignoring the denominator (3/4 = 3/8)',
         'केवल ऊपर की संख्या से तुलना करता है, हर को नहीं देखता (3/4 = 3/8)'),
     () => tr(
-        'Both are 3 pieces, but not the same pieces! The denominator tells the size: quarters are twice as big as eighths.',
-        'दोनों 3 टुकड़े हैं, पर एक जैसे टुकड़े नहीं! हर आकार बताता है: चौथाई, आठवें से दोगुने बड़े हैं।'),
+        'Same number of pieces, but not the same pieces! The denominator tells the size: the smaller denominator has bigger pieces.',
+        'टुकड़े उतने ही, पर एक जैसे टुकड़े नहीं! हर आकार बताता है: छोटे हर के टुकड़े बड़े होते हैं।'),
   ),
   Misconception(
     'MC12',

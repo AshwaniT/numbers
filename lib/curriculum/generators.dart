@@ -626,11 +626,11 @@ Question genF6(Random r, int i) {
       r,
       tr('Which is bigger: $n/$a or $n/$b?', 'कौन बड़ा है: $n/$a या $n/$b?'),
       big,
-      [(small, 'MC1'), (tr('They are equal', 'दोनों बराबर'), null)],
+      [(small, 'MC1'), (tr('They are equal', 'दोनों बराबर'), 'MC13')],
       keepOrder: true,
       hints: [
-        tr('Same number of pieces taken. Which pieces are bigger?', 'टुकड़े उतने ही लिए। किसके टुकड़े बड़े हैं?'),
-        tr('Fewer cuts = bigger pieces.', 'कम कट = बड़े टुकड़े।'),
+        tr('Same numerator: the same number of pieces. Which denominator gives bigger pieces?', 'अंश एक: उतने ही टुकड़े। किस हर से टुकड़े बड़े हैं?'),
+        tr('Smaller denominator = fewer cuts = bigger pieces.', 'छोटा हर = कम कट = बड़े टुकड़े।'),
       ],
       proof: BarsVisual([(_f(n, a), a), (_f(n, b), b)], labels: ['$n/$a', '$n/$b']),
     );
@@ -645,8 +645,8 @@ Question genF6(Random r, int i) {
     [('${min(a, b)}/$d', null), (tr('They are equal', 'दोनों बराबर'), null)],
     keepOrder: true,
     hints: [
-      tr('Same piece size. Just count the pieces.', 'टुकड़े एक जितने। बस गिनो।'),
-      tr('More pieces of the same size = more.', 'एक जैसे ज़्यादा टुकड़े = ज़्यादा।'),
+      tr('Same denominator, so the same piece size. Just count the pieces.', 'हर एक, यानी टुकड़े एक जितने। बस गिनो।'),
+      tr('The bigger numerator has more pieces of the same size.', 'बड़े अंश में एक जैसे ज़्यादा टुकड़े हैं।'),
     ],
   );
 }
@@ -672,8 +672,8 @@ Question genF7(Random r, int i) {
     '${n * k}/${d * k}',
     [('${n * k}/$d', null), ('$n/${d * k}', 'MC1'), ('${n + k}/${d + k}', 'MC2')],
     hints: [
-      tr('Cut every piece into $k. What happens to top and bottom?', 'हर टुकड़े को $k में काटो। ऊपर-नीचे क्या होता है?'),
-      tr('Both get multiplied by the same number.', 'दोनों एक ही संख्या से गुणा होते हैं।'),
+      tr('Cut every piece into $k. What happens to the numerator and the denominator?', 'हर टुकड़े को $k में काटो। अंश और हर का क्या होता है?'),
+      tr('Both get multiplied by $k: $k times as many pieces, each $k times smaller.', 'दोनों $k से गुणा होते हैं: $k गुना टुकड़े, हर एक $k गुना छोटा।'),
     ],
   );
 }
@@ -692,16 +692,16 @@ Question genF8(Random r, int i) {
       canSplit: true,
       hints: [
         tr('Split the pieces of each bar until the lines meet.', 'हर पट्टी के टुकड़े तब तक काटो जब तक रेखाएँ मिल न जाएँ।'),
-        tr('Both bars need ${lcm(a, b)} pieces.', 'दोनों पट्टियों में ${lcm(a, b)} टुकड़े चाहिए।'),
+        tr('Both bars need ${lcm(a, b)} pieces: a common denominator.', 'दोनों पट्टियों में ${lcm(a, b)} टुकड़े चाहिए: एक साझा हर।'),
       ],
-      explain: tr('${lcm(a, b)} is the first number both $a and $b reach — like the frogs!',
-          '${lcm(a, b)} पहली संख्या है जहाँ $a और $b दोनों पहुँचते हैं — मेंढकों जैसा!'),
+      explain: tr('${lcm(a, b)} is the first number both denominators $a and $b reach, like the frogs! It is the common denominator.',
+          '${lcm(a, b)} पहली संख्या है जहाँ दोनों हर $a और $b पहुँचते हैं, मेंढकों जैसा! यही साझा हर है।'),
     );
   }
   final m = lcm(a, b);
   return choice(
     r,
-    tr('Smallest piece size that fits both 1/$a and 1/$b?', '1/$a और 1/$b दोनों के लिए सबसे छोटा साझा टुकड़ा?'),
+    tr('Smallest common denominator (piece size) for 1/$a and 1/$b?', '1/$a और 1/$b का सबसे छोटा साझा हर (टुकड़े का आकार)?'),
     '1/$m',
     [('1/${a + b}', 'MC2'), if (a * b != m) ('1/${a * b}', null), ('1/${max(a, b)}', null)],
     hints: [
@@ -722,7 +722,7 @@ Question genF9(Random r, int i) {
     forms: {NumForm.fraction},
     mc: {naive: 'MC2'},
     hints: [
-      tr('Cut both into ${lcm(a, b)}ths first.', 'पहले दोनों को ${lcm(a, b)} भागों में काटो।'),
+      tr('Different denominators: different piece sizes. Cut both into ${lcm(a, b)}ths first.', 'अलग हर: अलग आकार के टुकड़े। पहले दोनों को ${lcm(a, b)} भागों में काटो।'),
       '1/$a = ${lcm(a, b) ~/ a}/${lcm(a, b)}, 1/$b = ${lcm(a, b) ~/ b}/${lcm(a, b)}',
     ],
     proof: BarsVisual([(_f(1, a), a), (naive, a + b)], labels: ['1/$a', '2/${a + b}']),
@@ -737,7 +737,7 @@ Question genF9(Random r, int i) {
       _f(1, a) - _f(1, b),
       forms: {NumForm.fraction},
       hints: [
-        tr('Same piece size first: ${lcm(a, b)}ths.', 'पहले एक जैसे टुकड़े: ${lcm(a, b)} भाग।'),
+        tr('Same denominator first: ${lcm(a, b)}ths.', 'पहले एक हर: ${lcm(a, b)} भाग।'),
         '${lcm(a, b) ~/ a}/${lcm(a, b)} − ${lcm(a, b) ~/ b}/${lcm(a, b)}',
       ],
     );

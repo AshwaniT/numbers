@@ -136,7 +136,17 @@ class VisualView extends StatelessWidget {
       rows.add(Row(
         children: [
           if (v.labels != null)
-            SizedBox(width: 44, child: Text(v.labels![i], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16))),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: SizedBox(
+                width: 56,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(v.labels![i], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                ),
+              ),
+            ),
           Expanded(child: Column(children: pieces)),
         ],
       ));

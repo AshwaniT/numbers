@@ -156,6 +156,12 @@ void main() {
       expect(compares + words, 80);
     });
 
+    test('F6 same-numerator: smaller is MC1, "equal" is MC13', () {
+      for (var s = 0; s < 20; s++) {
+        expect(genF6(Random(s), 0).optionMc.values.toSet(), {'MC1', 'MC13'});
+      }
+    });
+
     test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {
       final steps = stories['F2']!.explore!();
       expect(steps.length, 2);
