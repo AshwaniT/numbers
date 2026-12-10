@@ -118,7 +118,7 @@ void main() {
     await t.pump();
     expect(got!.right, isFalse);
     expect(got!.mc, 'MC2');
-    expect(find.textContaining('less than 1/3'), findsOneWidget);
+    expect(find.textContaining('piece sizes, so don'), findsOneWidget);
   });
 
   testWidgets('F2: problem, two explore steps, aha names the denominator', (t) async {
