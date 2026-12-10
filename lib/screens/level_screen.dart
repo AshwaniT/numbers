@@ -8,6 +8,7 @@ import '../l10n/lang.dart';
 import '../state/session.dart';
 import '../widgets/assistant.dart';
 import '../widgets/question_view.dart';
+import '../widgets/words_card.dart';
 import 'guide_screen.dart';
 import 'results_screen.dart';
 
@@ -36,7 +37,9 @@ class LevelScreen extends StatefulWidget {
 class _LevelScreenState extends State<LevelScreen> {
   late final Random _rng = Random(widget.seed ?? Random().nextInt(1 << 30));
   late LevelPhase _phase;
-  late final Question _exploreQ;
+  /// The level's own try-it steps, or its first practice question.
+  late final List<Question> _explore;
+  int _exploreStep = 0;
   List<Question> _qs = const [];
   int _i = 0;
   int _right = 0;
@@ -59,7 +62,7 @@ class _LevelScreenState extends State<LevelScreen> {
       _qs = s.challenge(_level, _rng);
       _phase = LevelPhase.challenge;
     } else {
-      _exploreQ = _level.gen(Random(_level.id.hashCode), 0);
+      _explore = _story?.explore?.call() ?? [_level.gen(Random(_level.id.hashCode), 0)];
       _phase = s.progress.introSeen.contains(_level.id) ? LevelPhase.start : LevelPhase.problem;
     }
   }
@@ -228,12 +231,18 @@ class _LevelScreenState extends State<LevelScreen> {
         return [
           Text(tr('Explore', 'खोजो'), style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 8),
+          if (_explore.length > 1)
+            Text(tr('Step ${_exploreStep + 1} of ${_explore.length}', 'चरण ${_exploreStep + 1} / ${_explore.length}')),
           QuestionView(
-            key: const ValueKey('explore'),
-            q: _exploreQ,
+            key: ValueKey('explore$_exploreStep'),
+            q: _explore[_exploreStep],
             mode: QMode.explore,
             onAnswered: (_) {},
             onNext: () {
+              if (_exploreStep + 1 < _explore.length) {
+                setState(() => _exploreStep++);
+                return;
+              }
               SessionScope.read(context).markIntro(_level.id);
               setState(() => _phase = LevelPhase.aha);
             },
@@ -277,6 +286,7 @@ class _LevelScreenState extends State<LevelScreen> {
               ),
             ),
           ),
+          if (st.words != null) WordsCard(words: st.words!(), id: _level.id),
           if (st.glimpse != null)
             Card(
               color: Colors.teal.shade50,

@@ -109,6 +109,14 @@ final List<Misconception> _all = [
         '40 गोटियों को 4 बराबर समूहों में बाँटो। एक समूह में 10 गोटियाँ हैं।'),
   ),
   Misconception(
+    'MC13',
+    () => tr('Compares fractions by the top number only, ignoring the denominator (3/4 = 3/8)',
+        'केवल ऊपर की संख्या से तुलना करता है, हर को नहीं देखता (3/4 = 3/8)'),
+    () => tr(
+        'Both are 3 pieces, but not the same pieces! The denominator tells the size: quarters are twice as big as eighths.',
+        'दोनों 3 टुकड़े हैं, पर एक जैसे टुकड़े नहीं! हर आकार बताता है: चौथाई, आठवें से दोगुने बड़े हैं।'),
+  ),
+  Misconception(
     'MC12',
     () => tr('Thinks unequal pieces can still be quarters',
         'सोचता है कि असमान टुकड़े भी चौथाई हो सकते हैं'),

@@ -27,6 +27,9 @@ class BarTool extends StatefulWidget {
 
   /// Shading is locked (re-cut questions keep the amount).
   final bool lockShade;
+
+  /// A name above each bar, with its fraction once something is shaded.
+  final List<String> labels;
   final ValueChanged<List<BarState>> onChanged;
 
   const BarTool({
@@ -35,6 +38,7 @@ class BarTool extends StatefulWidget {
     this.start = const [],
     this.canSplit = false,
     this.lockShade = false,
+    this.labels = const [],
     required this.onChanged,
   });
 
@@ -66,6 +70,17 @@ class _BarToolState extends State<BarTool> {
     return Column(
       children: [
         for (var i = 0; i < _bars.length; i++) ...[
+          if (i < widget.labels.length)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                _bars[i].shaded.isEmpty
+                    ? widget.labels[i]
+                    : '${widget.labels[i]}: ${_bars[i].shaded.length}/${_bars[i].cuts}',
+                key: ValueKey('barLabel$i'),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ),
           LayoutBuilder(
             builder: (context, box) => GestureDetector(
               onTapDown: widget.lockShade

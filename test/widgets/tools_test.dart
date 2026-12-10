@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:numbers/app.dart';
 import 'package:numbers/curriculum/level.dart';
+import 'package:numbers/curriculum/units.dart';
+import 'package:numbers/screens/level_screen.dart';
 import 'package:numbers/l10n/lang.dart';
 import 'package:numbers/model/fraction.dart';
 import 'package:numbers/state/session.dart';
@@ -117,6 +119,66 @@ void main() {
     expect(got!.right, isFalse);
     expect(got!.mc, 'MC2');
     expect(find.textContaining('less than 1/3'), findsOneWidget);
+  });
+
+  testWidgets('F2: problem, two explore steps, aha names the denominator', (t) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 2.5;
+    addTearDown(t.view.reset);
+    final s = Session()..unlockAll = true;
+    await t.pumpWidget(SessionScope(
+      session: s,
+      child: MaterialApp(home: LevelScreen(level: levelById('F2')!, seed: 1)),
+    ));
+    expect(find.textContaining('I ate 3 pieces'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('toExplore')));
+    await t.pumpAndSettle();
+    expect(find.text('Step 1 of 2'), findsOneWidget);
+
+    // Riya's bar into 4, Aman's into 8, shade 3 of each.
+    for (var k = 0; k < 3; k++) {
+      await t.tap(find.byKey(const ValueKey('more0')));
+      await t.pump();
+    }
+    for (var k = 0; k < 7; k++) {
+      await t.ensureVisible(find.byKey(const ValueKey('more1')));
+      await t.tap(find.byKey(const ValueKey('more1')));
+      await t.pump();
+    }
+    for (final (bar, cuts) in [(0, 4), (1, 8)]) {
+      final r = t.getRect(find.byKey(ValueKey('bar$bar')));
+      for (var p = 0; p < 3; p++) {
+        await t.tapAt(Offset(r.left + r.width * (p + 0.5) / cuts, r.center.dy));
+        await t.pump();
+      }
+    }
+    expect(find.text('Riya: 3/4'), findsOneWidget);
+    expect(find.text('Aman: 3/8'), findsOneWidget);
+    await t.ensureVisible(find.byKey(const ValueKey('check')));
+    await t.tap(find.byKey(const ValueKey('check')));
+    await t.pump();
+    await t.ensureVisible(find.byKey(const ValueKey('next')));
+    await t.tap(find.byKey(const ValueKey('next')));
+    await t.pumpAndSettle();
+
+    // "The same" shows the MC13 feedback, then Riya is right.
+    expect(find.text('Step 2 of 2'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('opt2')));
+    await t.pump();
+    await t.ensureVisible(find.byKey(const ValueKey('check')));
+    await t.tap(find.byKey(const ValueKey('check')));
+    await t.pump();
+    expect(find.textContaining('not the same pieces'), findsOneWidget);
+    await t.ensureVisible(find.byKey(const ValueKey('opt0')));
+    await t.tap(find.byKey(const ValueKey('opt0')));
+    await t.pump();
+    await t.ensureVisible(find.byKey(const ValueKey('check')));
+    await t.tap(find.byKey(const ValueKey('check')));
+    await t.pump();
+    await t.ensureVisible(find.byKey(const ValueKey('next')));
+    await t.tap(find.byKey(const ValueKey('next')));
+    await t.pumpAndSettle();
+    expect(find.textContaining('The bottom number is the denominator'), findsOneWidget);
   });
 
   testWidgets('the app opens on the chapter map', (t) async {

@@ -159,6 +159,9 @@ class Question {
   final List<Fraction> barTargets;
   final bool canSplit;
 
+  /// Names shown beside each bar ("Riya", "Aman").
+  final List<String> barLabels;
+
   // grid
   final int gridTarget;
   final int grids;
@@ -216,6 +219,7 @@ class Question {
     this.barStart = const [],
     this.barTargets = const [],
     this.canSplit = false,
+    this.barLabels = const [],
     this.gridTarget = 0,
     this.grids = 1,
     this.line,

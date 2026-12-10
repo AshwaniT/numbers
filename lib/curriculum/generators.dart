@@ -426,29 +426,83 @@ Question genF1(Random r, int i) {
 Question genF2(Random r, int i) {
   final d = _pick(r, [3, 4, 5, 6, 8, 10]);
   final n = 1 + r.nextInt(d - 1);
-  if (i.isEven) {
-    return Question(
-      prompt: tr('Shade $n/$d of the bar.', 'पट्टी का $n/$d रंगो।'),
-      kind: QKind.shadeBar,
-      barCuts: const [0],
-      barTargets: [_f(n, d)],
-      hints: [
-        tr('The bottom number, $d, is how many equal pieces.', 'नीचे की संख्या $d बताती है कितने बराबर टुकड़े।'),
-        tr('The top number, $n, is how many you shade.', 'ऊपर की संख्या $n बताती है कितने रंगने हैं।'),
-      ],
-    );
+  switch (i % 4) {
+    case 0:
+      return Question(
+        prompt: tr('Shade $n/$d of the bar.', 'पट्टी का $n/$d रंगो।'),
+        kind: QKind.shadeBar,
+        barCuts: const [0],
+        barTargets: [_f(n, d)],
+        hints: [
+          tr('The denominator, $d, says how many equal pieces to cut.', 'हर $d बताता है कितने बराबर टुकड़े काटने हैं।'),
+          tr('The numerator, $n, says how many pieces to shade.', 'अंश $n बताता है कितने टुकड़े रंगने हैं।'),
+        ],
+      );
+    case 1:
+      return choice(
+        r,
+        tr('What fraction is shaded?', 'कितना भाग रंगा है?'),
+        '$n/$d',
+        [('$d/$n', null), ('$n/${d - n}', null), if (d - n != n) ('${d - n}/$d', null)],
+        visual: BarsVisual([(Fraction(n, d), d)]),
+        hints: [
+          tr('Count all the equal pieces: that is the denominator.', 'सारे बराबर टुकड़े गिनो: वही हर है।'),
+          tr('Shaded pieces go on top (numerator), all pieces on the bottom (denominator).', 'रंगे टुकड़े ऊपर (अंश), सारे टुकड़े नीचे (हर)।'),
+        ],
+      );
+    case 2:
+      // Same numerator, different denominators: who ate more? (MC13)
+      final k = 1 + r.nextInt(3);
+      final a = _pick(r, [2, 3, 4, 5].where((x) => x > k).toList());
+      final b = a * 2;
+      final riyaSmall = r.nextBool();
+      final riya = riyaSmall ? b : a, aman = riyaSmall ? a : b;
+      final riyaName = tr('Riya', 'रिया'), amanName = tr('Aman', 'अमन');
+      return choice(
+        r,
+        tr('Riya ate $k/$riya of a bar. Aman ate $k/$aman of the same size bar. Who ate more?',
+            'रिया ने एक पट्टी का $k/$riya खाया। अमन ने उतनी ही बड़ी पट्टी का $k/$aman। किसने ज़्यादा खाया?'),
+        riya < aman ? riyaName : amanName,
+        [
+          (riya < aman ? amanName : riyaName, 'MC1'),
+          (tr('The same: both ate $k', 'बराबर: दोनों ने $k खाए'), 'MC13'),
+        ],
+        keepOrder: true,
+        hints: [
+          tr('Both numerators are $k. Look at the denominators.', 'दोनों अंश $k हैं। हर देखो।'),
+          tr('Cutting into $b makes smaller pieces than cutting into $a.', '$b में काटने से $a में काटने से छोटे टुकड़े बनते हैं।'),
+        ],
+        proof: BarsVisual([(_f(k, riya), riya), (_f(k, aman), aman)], labels: ['$k/$riya', '$k/$aman']),
+      );
+    default:
+      if (r.nextBool()) {
+        return choice(
+          r,
+          tr('In $n/$d, which number is the denominator?', '$n/$d में हर कौन-सी संख्या है?'),
+          '$d',
+          [('$n', null), ('${n + d}', null)],
+          visual: BarsVisual([(Fraction(n, d), d)]),
+          hints: [
+            tr('The denominator is the bottom number.', 'हर नीचे की संख्या है।'),
+            tr('It counts the pieces the whole is cut into: $d.', 'यह पूरे के टुकड़े गिनता है: $d।'),
+          ],
+        );
+      }
+      return choice(
+        r,
+        tr('What does the denominator $d in $n/$d tell you?', '$n/$d में हर $d क्या बताता है?'),
+        tr('The whole is cut into $d equal pieces', 'पूरा $d बराबर टुकड़ों में कटा है'),
+        [
+          (tr('You have $d pieces', 'तुम्हारे पास $d टुकड़े हैं'), null),
+          (tr('There are $d whole bars', '$d पूरी पट्टियाँ हैं'), null),
+        ],
+        visual: BarsVisual([(Fraction(n, d), d)]),
+        hints: [
+          tr('The pieces you have is the top number.', 'तुम्हारे टुकड़े ऊपर की संख्या है।'),
+          tr('The bottom number is about the whole bar.', 'नीचे की संख्या पूरी पट्टी के बारे में है।'),
+        ],
+      );
   }
-  return choice(
-    r,
-    tr('What fraction is shaded?', 'कितना भाग रंगा है?'),
-    '$n/$d',
-    [('$d/$n', null), ('$n/${d - n}', null), if (d - n != n) ('${d - n}/$d', null)],
-    visual: BarsVisual([(Fraction(n, d), d)]),
-    hints: [
-      tr('How many equal pieces in all?', 'कुल कितने बराबर टुकड़े?'),
-      tr('Shaded pieces go on top, all pieces on the bottom.', 'रंगे टुकड़े ऊपर, सारे टुकड़े नीचे।'),
-    ],
-  );
 }
 
 Question genF3(Random r, int i) {

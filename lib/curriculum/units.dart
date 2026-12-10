@@ -1,4 +1,5 @@
 import '../l10n/lang.dart';
+import '../model/fraction.dart';
 import 'generators.dart';
 import 'level.dart';
 
@@ -18,7 +19,22 @@ class LevelStory {
   /// An unscored glimpse of another form (only in D1 and P2).
   final String Function()? glimpse;
 
-  const LevelStory(this.problem, this.aha, this.lesson, {this.glimpse});
+  /// Guided try-it steps made for this level's problem. When null, the
+  /// level's first practice question is used.
+  final List<Question> Function()? explore;
+
+  /// Words the level introduces, shown on the lesson card as
+  /// (word, meaning).
+  final List<(String, String)> Function()? words;
+
+  const LevelStory(
+    this.problem,
+    this.aha,
+    this.lesson, {
+    this.glimpse,
+    this.explore,
+    this.words,
+  });
 }
 
 Level _l(String id, String unit, String Function() title, String Function() learns,
@@ -137,11 +153,44 @@ final Map<String, LevelStory> stories = {
         'भिन्न के लिए बराबर टुकड़े चाहिए। 4 बराबर टुकड़े चौथाई हैं; 4 असमान टुकड़े नहीं।'),
   ),
   'F2': LevelStory(
-    () => tr('Mom says "you may eat 3 of the 5 pieces". How do we write that as a number?',
-        'माँ कहती है "5 में से 3 टुकड़े खा सकते हो"। इसे संख्या में कैसे लिखें?'),
-    () => tr('You cut 5 equal pieces and shaded 3. That is 3/5.', 'तुमने 5 बराबर टुकड़े काटे और 3 रंगे। यही 3/5 है।'),
-    () => tr('Bottom number: how many equal pieces the whole is cut into (the piece size). Top number: how many you take.',
-        'नीचे की संख्या: पूरा कितने बराबर टुकड़ों में कटा (टुकड़े का आकार)। ऊपर की संख्या: कितने लिए।'),
+    () => tr('Riya and Aman each get the same size chocolate bar. Riya says "I ate 3 pieces." Aman says "I ate 3 pieces too!" Did they eat the same amount?',
+        'रिया और अमन को एक जितनी बड़ी चॉकलेट मिली। रिया कहती है "मैंने 3 टुकड़े खाए।" अमन कहता है "मैंने भी 3 टुकड़े खाए!" क्या दोनों ने बराबर खाया?'),
+    () => tr('Both ate 3 pieces, but Riya\'s pieces were bigger. "3 pieces" means nothing until we know how many pieces the bar was cut into. So a fraction needs two numbers. The bottom number is the denominator: it tells how many equal pieces the whole is cut into. The top number is the numerator: it counts the pieces you have.',
+        'दोनों ने 3 टुकड़े खाए, पर रिया के टुकड़े बड़े थे। जब तक पता न हो कि पट्टी कितने टुकड़ों में कटी, "3 टुकड़े" का कोई मतलब नहीं। इसलिए भिन्न में दो संख्याएँ होती हैं। नीचे की संख्या हर है: पूरा कितने बराबर टुकड़ों में कटा। ऊपर की संख्या अंश है: तुम्हारे पास कितने टुकड़े हैं।'),
+    () => tr('In 3/4, the denominator 4 says the whole is cut into 4 equal pieces, so it sets the size of each piece. The numerator 3 counts how many of those pieces you have. The numerator counts; the denominator names what is counted. 3/4 and 3/8 are both "3", but 3 quarters is more than 3 eighths.',
+        '3/4 में हर 4 बताता है कि पूरा 4 बराबर टुकड़ों में कटा है, यानी हर टुकड़े का आकार। अंश 3 गिनता है कि उनमें से कितने टुकड़े तुम्हारे पास हैं। अंश गिनता है; हर बताता है कि क्या गिना जा रहा है। 3/4 और 3/8 दोनों में "3" है, पर 3 चौथाई, 3 आठवें से ज़्यादा है।'),
+    explore: () => [
+      Question(
+        prompt: tr('Riya cut her bar (top) into 4 pieces. Aman cut his (bottom) into 8. Cut both bars, then shade the 3 pieces each one ate.',
+            'रिया ने अपनी पट्टी (ऊपर) 4 टुकड़ों में काटी। अमन ने अपनी (नीचे) 8 में। दोनों पट्टियाँ काटो, फिर हर एक के खाए 3 टुकड़े रंगो।'),
+        kind: QKind.shadeBar,
+        barCuts: const [0, 0],
+        barTargets: [Fraction(3, 4), Fraction(3, 8)],
+        barLabels: [tr('Riya', 'रिया'), tr('Aman', 'अमन')],
+        hints: [
+          tr('Press + under Riya\'s bar until it has 4 pieces, and under Aman\'s until it has 8.',
+              'रिया की पट्टी के नीचे + दबाओ जब तक 4 टुकड़े न हों, और अमन की के नीचे 8 तक।'),
+          tr('Now tap 3 pieces on each bar.', 'अब हर पट्टी पर 3 टुकड़े दबाओ।'),
+        ],
+      ),
+      Question(
+        prompt: tr('Both ate 3 pieces. Who ate more chocolate?', 'दोनों ने 3 टुकड़े खाए। किसने ज़्यादा चॉकलेट खाई?'),
+        kind: QKind.choice,
+        visual: BarsVisual([(Fraction(3, 4), 4), (Fraction(3, 8), 8)], labels: [tr('Riya', 'रिया'), tr('Aman', 'अमन')]),
+        options: [tr('Riya', 'रिया'), tr('Aman', 'अमन'), tr('The same: both ate 3', 'बराबर: दोनों ने 3 खाए')],
+        answer: 0,
+        optionMc: const {2: 'MC13'},
+        hints: [
+          tr('Look at how long the shaded part is, not how many pieces.', 'रंगे भाग की लंबाई देखो, टुकड़ों की गिनती नहीं।'),
+          tr('Cutting into 8 makes each piece half as big as cutting into 4.', '8 में काटने से हर टुकड़ा, 4 में काटने का आधा होता है।'),
+        ],
+        proof: BarsVisual([(Fraction(3, 4), 4), (Fraction(3, 8), 8)], labels: const ['3/4', '3/8']),
+      ),
+    ],
+    words: () => [
+      (tr('Numerator', 'अंश'), tr('the top number: how many pieces you have', 'ऊपर की संख्या: तुम्हारे पास कितने टुकड़े हैं')),
+      (tr('Denominator', 'हर'), tr('the bottom number: how many equal pieces the whole is cut into (the piece size)', 'नीचे की संख्या: पूरा कितने बराबर टुकड़ों में कटा (टुकड़े का आकार)')),
+    ],
   ),
   'F3': LevelStory(
     () => tr('Half a pizza and a quarter are gone. How much more makes the whole pizza?',

@@ -262,6 +262,7 @@ class _QuestionViewState extends State<QuestionView> {
           start: q.barStart,
           canSplit: q.canSplit,
           lockShade: q.kind == QKind.recut,
+          labels: q.barLabels,
           onChanged: (b) => setState(() {
             _bars = b;
             if (_fb != _Fb.right) _fb = _Fb.none;
@@ -297,6 +298,8 @@ class _QuestionViewState extends State<QuestionView> {
       case QKind.shadeBar:
         if (_bars.isEmpty) return const SizedBox.shrink();
         if (_bars.length > 1) {
+          // Labelled bars already show their own fraction.
+          if (q.barLabels.isNotEmpty) return const SizedBox.shrink();
           return Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(

@@ -139,14 +139,15 @@ final Map<String, Chapter> chapters = {
     guide: UnitGuide(
       () => tr('Anything less than one whole needs fractions: sharing food, measuring, splitting money or marbles fairly.',
           'एक पूरे से कम कुछ भी हो, भिन्न चाहिए: खाना बाँटना, नापना, पैसे या कंचे बराबर बाँटना।'),
-      () => tr('A fraction is equal pieces of a whole. The bottom number is how many pieces the whole is cut into; the top is how many you have.',
-          'भिन्न पूरे के बराबर टुकड़े है। नीचे की संख्या बताती है पूरा कितने टुकड़ों में कटा; ऊपर की, तुम्हारे पास कितने।'),
+      () => tr('A fraction is equal pieces of a whole, written with two numbers. The denominator (bottom) is how many equal pieces the whole is cut into, so it sets the size of each piece. The numerator (top) counts the pieces you have. "3 pieces" alone means nothing: 3/4 is much more than 3/8.',
+          'भिन्न पूरे के बराबर टुकड़े हैं, जिन्हें दो संख्याओं से लिखते हैं। हर (नीचे) बताता है पूरा कितने बराबर टुकड़ों में कटा, यानी हर टुकड़े का आकार। अंश (ऊपर) तुम्हारे टुकड़े गिनता है। अकेले "3 टुकड़े" का कोई मतलब नहीं: 3/4, 3/8 से बहुत ज़्यादा है।'),
       () => [
-        tr('Cut the whole into equal pieces.', 'पूरे को बराबर टुकड़ों में काटो।'),
-        tr('Count the pieces you take: that is the top.', 'जो टुकड़े लिए, गिनो: वह ऊपर।'),
-        tr('To compare or add, re-cut until both have the same piece size.', 'तुलना या जोड़ के लिए, दोनों में एक जैसे टुकड़े होने तक फिर काटो।'),
+        tr('Cut the whole into equal pieces: their number is the denominator.', 'पूरे को बराबर टुकड़ों में काटो: उनकी गिनती हर है।'),
+        tr('Count the pieces you take: that is the numerator.', 'जो टुकड़े लिए, गिनो: वह अंश है।'),
+        tr('A bigger denominator means smaller pieces.', 'बड़ा हर मतलब छोटे टुकड़े।'),
+        tr('To compare or add, re-cut until both have the same denominator (piece size).', 'तुलना या जोड़ के लिए, दोनों का हर (टुकड़े का आकार) एक होने तक फिर काटो।'),
       ],
-      () => tr('1/2 > 1/3. 1/3 + 1/4 = 4/12 + 3/12 = 7/12.', '1/2 > 1/3। 1/3 + 1/4 = 4/12 + 3/12 = 7/12।'),
+      () => tr('3/4 > 3/8 (same numerator, bigger pieces). 1/3 + 1/4 = 4/12 + 3/12 = 7/12.', '3/4 > 3/8 (अंश एक, टुकड़े बड़े)। 1/3 + 1/4 = 4/12 + 3/12 = 7/12।'),
     ),
   ),
   'D': Chapter(

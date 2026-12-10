@@ -143,6 +143,31 @@ void main() {
       }
     });
 
+    test('F2 teaches the denominator: MC13 and MC1 on same-numerator questions', () {
+      var compares = 0, words = 0;
+      for (var s = 0; s < 40; s++) {
+        final q = genF2(Random(s), 2);
+        expect(q.optionMc.values.toSet(), {'MC1', 'MC13'});
+        compares++;
+        final v = genF2(Random(s), 3);
+        expect(v.prompt, contains('denominator'));
+        words++;
+      }
+      expect(compares + words, 80);
+    });
+
+    test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {
+      final steps = stories['F2']!.explore!();
+      expect(steps.length, 2);
+      expect(steps[0].barTargets, [Fraction(3, 4), Fraction(3, 8)]);
+      expect(steps[0].barLabels.length, 2);
+      expect(steps[1].optionMc[2], 'MC13');
+      for (final q in steps) {
+        checkQuestion(q, 'F2 explore');
+      }
+      expect(stories['F2']!.words!().map((w) => w.$1), ['Numerator', 'Denominator']);
+    });
+
     test('spot the mistake asks for the fix', () {
       final q = genF9(Random(3), 1);
       expect(q.visual, isA<FriendVisual>());
