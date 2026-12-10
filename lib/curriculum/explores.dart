@@ -854,3 +854,165 @@ List<Question> exploreM6() => [
     explain: tr('₹200 + ₹10 = ₹210. Next year, 5% of ₹210 is a little more than ₹10!', '₹200 + ₹10 = ₹210। अगले साल ₹210 का 5% ₹10 से थोड़ा ज़्यादा होगा!'),
   ),
 ];
+
+// -------------------------------------------------------------- Connect
+
+/// C1: 3 rotis for 4 children.
+List<Question> exploreC1() => [
+  Question(
+    prompt: tr('Each roti is cut into 4, one piece for each child. Shade the piece the first child gets from every roti.',
+        'हर रोटी 4 में कटी है, हर बच्चे का एक टुकड़ा। पहले बच्चे को हर रोटी से जो टुकड़ा मिलता है, उसे रंगो।'),
+    kind: QKind.shadeBar,
+    barCuts: const [4, 4, 4],
+    barTargets: [Fraction(1, 4), Fraction(1, 4), Fraction(1, 4)],
+    barLabels: [tr('Roti 1', 'रोटी 1'), tr('Roti 2', 'रोटी 2'), tr('Roti 3', 'रोटी 3')],
+    hints: [
+      tr('One piece on each roti.', 'हर रोटी पर एक टुकड़ा।'),
+      tr('Shade 1 of the 4 pieces on all 3 rotis.', 'तीनों रोटियों पर 4 में से 1 टुकड़ा रंगो।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Put the first child\'s pieces together. How much roti is that?', 'पहले बच्चे के टुकड़े साथ रखो। कितनी रोटी हुई?'),
+    kind: QKind.choice,
+    visual: BarsVisual([(Fraction(3, 4), 4)]),
+    options: ['3/4', '1/4', '4/3'],
+    answer: 0,
+    hints: [
+      tr('Each piece is a quarter. How many pieces?', 'हर टुकड़ा चौथाई है। कितने टुकड़े?'),
+      tr('3 quarters.', '3 चौथाई।'),
+    ],
+    explain: tr('3 pieces of a quarter each: 3/4 of a roti. Every child gets the same.', 'चौथाई के 3 टुकड़े: रोटी का 3/4। हर बच्चे को इतना ही।'),
+  ),
+  typed(
+    tr('So 3 rotis ÷ 4 children = ?', 'तो 3 रोटी ÷ 4 बच्चे = ?'),
+    Fraction(3, 4),
+    forms: const {NumForm.fraction, NumForm.decimal},
+    hints: [
+      tr('You just found each child\'s share.', 'तुमने अभी हर बच्चे का हिस्सा निकाला।'),
+      tr('3 ÷ 4 is the fraction 3 over 4.', '3 ÷ 4 = 3 के ऊपर 4 वाला भिन्न।'),
+    ],
+    explain: tr('3 ÷ 4 = 3/4. The top number is shared among the bottom number.', '3 ÷ 4 = 3/4। ऊपर वाली संख्या नीचे वाली में बँटती है।'),
+  ),
+];
+
+/// C2: a calculator shows 0.75 for 3/4.
+List<Question> exploreC2() => [
+  Question(
+    prompt: tr('The grid is one whole. Shade 3/4 of it.', 'ग्रिड एक पूरा है। उसका 3/4 रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 75,
+    readout: NumForm.fraction,
+    hints: [
+      tr('A quarter of 100 squares is 25 squares.', '100 खानों का चौथाई = 25 खाने।'),
+      tr('3 quarters: 25 + 25 + 25.', '3 चौथाई: 25 + 25 + 25।'),
+    ],
+    explain: tr('3/4 re-cut into hundredths is 75/100.', '3/4 को सौवें में काटो तो 75/100।'),
+  ),
+  Question(
+    prompt: tr('75 of 100 squares. Which decimal is that?', '100 में से 75 खाने। यह कौन सा दशमलव है?'),
+    kind: QKind.choice,
+    visual: const GridVisual([75]),
+    options: ['0.75', '3.4', '7.5'],
+    answer: 0,
+    optionMc: const {1: 'MC5'},
+    hints: [
+      tr('Hundredths go in the second place after the point.', 'सौवें दशमलव के बाद दूसरे स्थान पर।'),
+      tr('75 hundredths = 0.__', '75 सौवें = 0.__'),
+    ],
+    explain: tr('3/4 = 75/100 = 0.75. That is where the calculator\'s 0.75 comes from.', '3/4 = 75/100 = 0.75। कैलकुलेटर का 0.75 यहीं से आया।'),
+  ),
+  Question(
+    prompt: tr('Now try 1/3. Can 100 squares be shared into 3 equal parts exactly?', 'अब 1/3 लो। क्या 100 खाने ठीक 3 बराबर हिस्सों में बँट सकते हैं?'),
+    kind: QKind.choice,
+    visual: const GridVisual([33]),
+    options: [
+      tr('No: 1 square is always left over, so 0.333… never ends', 'नहीं: हमेशा 1 खाना बचता है, तो 0.333… कभी ख़त्म नहीं होता'),
+      tr('Yes: 1/3 is exactly 0.33', 'हाँ: 1/3 ठीक 0.33 है'),
+    ],
+    answer: 0,
+    hints: [
+      tr('33 + 33 + 33 = ?', '33 + 33 + 33 = ?'),
+      tr('99 squares: one is left over. Cut it again and again…', '99 खाने: एक बचा। उसे बार-बार काटो…'),
+    ],
+    explain: tr('100 ÷ 3 never comes out even, so 1/3 = 0.333… with 3s forever.', '100 ÷ 3 कभी पूरा नहीं बँटता, तो 1/3 = 0.333… हमेशा 3।'),
+  ),
+];
+
+/// C3: half, 0.5 and 50%: three amounts?
+List<Question> exploreC3() => [
+  Question(
+    prompt: tr('Shade half the grid. Watch the names under it.', 'आधी ग्रिड रंगो। नीचे के नाम देखो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 50,
+    readoutAll: true,
+    hints: [
+      tr('Half of 100 squares.', '100 खानों का आधा।'),
+      tr('5 columns of 10.', '10 के 5 स्तंभ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('So are 1/2, 0.5 and 50% three different amounts?', 'तो क्या 1/2, 0.5 और 50% तीन अलग मात्राएँ हैं?'),
+    kind: QKind.choice,
+    visual: const GridVisual([50]),
+    options: [
+      tr('No: one amount, three names', 'नहीं: एक मात्रा, तीन नाम'),
+      tr('Yes: 50% is the biggest', 'हाँ: 50% सबसे बड़ा है'),
+      tr('Yes: 0.5 is the smallest', 'हाँ: 0.5 सबसे छोटा है'),
+    ],
+    answer: 0,
+    hints: [
+      tr('How many grids did you shade?', 'तुमने कितनी ग्रिड रंगीं?'),
+      tr('One shading, three ways to write it.', 'एक रंगाई, लिखने के तीन तरीके।'),
+    ],
+    explain: tr('1/2 = 50/100 = 0.5 = 50%. Same squares, three names.', '1/2 = 50/100 = 0.5 = 50%। वही खाने, तीन नाम।'),
+  ),
+  typed(
+    tr('Your turn: 2/5 = ?%', 'तुम्हारी बारी: 2/5 = ?%'),
+    Fraction(40, 1),
+    suffix: '%',
+    proof: const GridVisual([40]),
+    hints: [
+      tr('Make the bottom 100: 5 × 20 = 100.', 'नीचे 100 बनाओ: 5 × 20 = 100।'),
+      tr('2 × 20 = ?', '2 × 20 = ?'),
+    ],
+    explain: tr('2/5 = 40/100 = 0.4 = 40%.', '2/5 = 40/100 = 0.4 = 40%।'),
+  ),
+];
+
+/// C4: biggest slice: 1/2, 0.45 or 40%?
+List<Question> exploreC4() => [
+  Question(
+    prompt: tr('Shade 1/2 of the cake grid. What percent is it?', 'केक की ग्रिड का 1/2 रंगो। यह कितना प्रतिशत है?'),
+    kind: QKind.shadeGrid,
+    gridTarget: 50,
+    readout: NumForm.percent,
+    hints: [
+      tr('Half of 100 squares.', '100 खानों का आधा।'),
+      tr('5 columns.', '5 स्तंभ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Now shade 0.45.', 'अब 0.45 रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 45,
+    readout: NumForm.percent,
+    hints: [
+      tr('0.45 is 45 hundredths.', '0.45 = 45 सौवें।'),
+      tr('4 columns and 5 squares.', '4 स्तंभ और 5 खाने।'),
+    ],
+  ),
+  Question(
+    prompt: tr('All three on the same cake. Which slice is biggest?', 'तीनों एक ही केक पर। सबसे बड़ा टुकड़ा कौन?'),
+    kind: QKind.choice,
+    visual: const GridVisual([50, 45, 40], labels: ['1/2', '0.45', '40%']),
+    options: ['1/2', '0.45', '40%'],
+    answer: 0,
+    optionMc: const {1: 'MC4'},
+    hints: [
+      tr('Count the squares on each grid.', 'हर ग्रिड के खाने गिनो।'),
+      tr('In percent: 50%, 45%, 40%.', 'प्रतिशत में: 50%, 45%, 40%।'),
+    ],
+    explain: tr('1/2 = 50%, 0.45 = 45%, and 40%. Written in one form, 1/2 is clearly the biggest.',
+        '1/2 = 50%, 0.45 = 45%, और 40%। एक रूप में लिखो तो 1/2 साफ़ सबसे बड़ा।'),
+  ),
+];

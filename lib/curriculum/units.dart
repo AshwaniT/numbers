@@ -399,23 +399,27 @@ final Map<String, LevelStory> stories = {
     () => tr('3 rotis for 4 children. Nobody gets a whole one. How much does each get?', '4 बच्चों के लिए 3 रोटियाँ। किसी को पूरी नहीं मिलती। हर एक को कितना?'),
     () => tr('Cutting each roti into 4 and giving one piece from each gave everyone 3/4.', 'हर रोटी को 4 में काटकर हर एक से एक टुकड़ा देने पर सबको 3/4 मिला।'),
     () => tr('A fraction is a division: 3/4 = 3 ÷ 4. The top is shared among the bottom.', 'भिन्न एक भाग है: 3/4 = 3 ÷ 4। ऊपर वाला नीचे वालों में बँटता है।'),
+    explore: exploreC1,
   ),
   'C2': LevelStory(
     () => tr('A calculator shows 0.75 for 3/4. Where does 0.75 come from?', 'कैलकुलेटर 3/4 के लिए 0.75 दिखाता है। 0.75 कहाँ से आया?'),
     () => tr('Re-cutting quarters into hundredths gave 75 squares: 0.75.', 'चौथाई को सौवें में काटने से 75 खाने मिले: 0.75।'),
     () => tr('To turn a fraction into a decimal, re-cut it into 10 or 100 pieces: 3/4 = 75/100 = 0.75. If it never fits (1/3), the decimal never ends.',
         'भिन्न को दशमलव बनाने के लिए 10 या 100 में फिर काटो: 3/4 = 75/100 = 0.75। अगर कभी न बैठे (1/3), तो दशमलव कभी ख़त्म नहीं होता।'),
+    explore: exploreC2,
   ),
   'C3': LevelStory(
     () => tr('Half, 0.5 and 50% — are these three different amounts?', 'आधा, 0.5 और 50% — क्या ये तीन अलग मात्राएँ हैं?'),
     () => tr('One shaded grid showed all three names at once.', 'एक रंगी ग्रिड ने तीनों नाम एक साथ दिखाए।'),
     () => tr('One amount, three names: 2/5 = 0.4 = 40%. Fraction → make it /100 → that is the percent and the decimal.',
         'एक मात्रा, तीन नाम: 2/5 = 0.4 = 40%। भिन्न → /100 बनाओ → वही प्रतिशत और दशमलव है।'),
+    explore: exploreC3,
   ),
   'C4': LevelStory(
     () => tr('Which is the biggest slice of the same cake: 1/2, 0.45 or 40%?', 'एक ही केक का सबसे बड़ा टुकड़ा कौन: 1/2, 0.45 या 40%?'),
     () => tr('Shaded on the same grid, the biggest was easy to see.', 'एक ही ग्रिड पर रंगने से सबसे बड़ा साफ़ दिखा।'),
     () => tr('To compare different forms, write them all in one form first (percent is easiest), then compare.',
         'अलग रूपों की तुलना के लिए पहले सबको एक रूप में लिखो (प्रतिशत सबसे आसान), फिर तुलना करो।'),
+    explore: exploreC4,
   ),
 };

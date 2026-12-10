@@ -178,6 +178,7 @@ void main() {
       expect([for (var n = 1; n <= 10; n++) 'F$n'].every((id) => stories[id]!.explore != null), isTrue);
       expect([for (var n = 1; n <= 8; n++) 'D$n'].every((id) => stories[id]!.explore != null), isTrue);
       expect(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'M5', 'M6'].every((id) => stories[id]!.explore != null), isTrue);
+      expect(['C1', 'C2', 'C3', 'C4'].every((id) => stories[id]!.explore != null), isTrue);
     });
 
     test('F6-F9 explores match their problems', () {
@@ -279,6 +280,26 @@ void main() {
       final m6 = stories['M6']!.explore!();
       expect(m6[0].gridTarget, 5);
       expect(m6[1].value, w(200 + 200 * 5 ~/ 100));
+    });
+
+    test('Connect explores match their problems', () {
+      final c1 = stories['C1']!.explore!();
+      expect(c1[0].barTargets, List.filled(3, Fraction(1, 4)));
+      expect(c1[0].barTargets.fold(Fraction.zero, (a, b) => a + b), Fraction(3, 4));
+      expect(c1[1].options[c1[1].answer], '3/4');
+      expect(c1[2].value, Fraction(3, 4));
+      final c2 = stories['C2']!.explore!();
+      expect(c2[0].gridTarget, 75);
+      expect(c2[1].options[c2[1].answer], '0.75');
+      expect(c2[1].optionMc, {1: 'MC5'});
+      final c3 = stories['C3']!.explore!();
+      expect(c3[0].gridTarget, 50);
+      expect(c3[0].readoutAll, isTrue);
+      expect(c3[2].value, Fraction(40, 1));
+      final c4 = stories['C4']!.explore!();
+      expect([c4[0].gridTarget, c4[1].gridTarget], [50, 45]);
+      expect(c4[2].options[c4[2].answer], '1/2');
+      expect(c4[2].optionMc, {1: 'MC4'});
     });
 
     test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {
