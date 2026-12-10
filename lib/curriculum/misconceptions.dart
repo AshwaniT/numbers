@@ -33,8 +33,8 @@ final List<Misconception> _all = [
     () => tr('Adds tops and bottoms (1/3 + 1/4 = 2/7)',
         'ऊपर-ऊपर और नीचे-नीचे जोड़ता है (1/3 + 1/4 = 2/7)'),
     () => tr(
-        'Look at the bar: 2/7 is even less than 1/3 on its own. Adding can\'t make it smaller! The denominators are piece sizes, so don\'t add them: make them the same first.',
-        'पट्टी देखो: 2/7 तो अकेले 1/3 से भी छोटा है। जोड़ने से कम नहीं हो सकता! हर टुकड़ों का आकार है, उन्हें मत जोड़ो: पहले उन्हें एक जैसा बनाओ।'),
+        'The denominators are piece sizes, so don\'t add them! Make the denominators the same first, add only the numerators, and keep the denominator.',
+        'हर टुकड़ों का आकार है, उन्हें मत जोड़ो! पहले हर एक जैसे बनाओ, सिर्फ़ अंश जोड़ो, और हर वही रखो।'),
   ),
   Misconception(
     'MC3',

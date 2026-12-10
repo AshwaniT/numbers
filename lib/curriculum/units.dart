@@ -1,5 +1,6 @@
 import '../l10n/lang.dart';
 import '../model/fraction.dart';
+import 'explores.dart';
 import 'generators.dart';
 import 'level.dart';
 
@@ -221,6 +222,7 @@ final Map<String, LevelStory> stories = {
         'ज़्यादा टुकड़े करने से हर टुकड़ा छोटा हुआ। बड़ा हर मतलब छोटे टुकड़े, बड़ा भिन्न नहीं।'),
     () => tr('Same denominator: the pieces are the same size, so the bigger numerator wins (3/5 > 2/5). Same numerator: the smaller denominator has bigger pieces, so it wins (1/3 > 1/8).',
         'हर एक: टुकड़े एक जितने, तो बड़ा अंश जीतता है (3/5 > 2/5)। अंश एक: छोटे हर के टुकड़े बड़े, तो वह जीतता है (1/3 > 1/8)।'),
+    explore: exploreF6,
   ),
   'F7': LevelStory(
     () => tr('Riya ate 2/4 of a bar, Aman ate 1/2. Aman says he ate more. Did he?',
@@ -229,6 +231,7 @@ final Map<String, LevelStory> stories = {
         'टुकड़े छोटे करने से रंगी मात्रा नहीं बदली। हर बढ़ा (ज़्यादा टुकड़े), और अंश भी उतना ही बढ़ा (तुम्हारे पास उनमें से ज़्यादा)।'),
     () => tr('You can change the denominator without changing the amount: multiply (or divide) the numerator and the denominator by the same number. 1/2 = 2/4 = 3/6.',
         'मात्रा बदले बिना हर बदल सकते हो: अंश और हर को एक ही संख्या से गुणा (या भाग) करो। 1/2 = 2/4 = 3/6।'),
+    explore: exploreF7,
   ),
   'F8': LevelStory(
     () => tr('You have 1/3 of a bar and a friend has 1/4. To put them together, the pieces must match. How?',
@@ -237,6 +240,7 @@ final Map<String, LevelStory> stories = {
         'दोनों पट्टियों को फिर काटने से रेखाएँ मिल गईं। अब दोनों का हर एक है, तो दोनों एक जैसे टुकड़ों में गिने जाते हैं।'),
     () => tr('Different denominators mean different piece sizes. To match them, re-cut both until the lines meet: that is the common denominator, the LCM of the denominators. Thirds and quarters meet at twelfths.',
         'अलग हर मतलब अलग आकार के टुकड़े। मिलाने के लिए दोनों को रेखाएँ मिलने तक काटो: वही साझा हर है, दोनों हरों का LCM। तिहाई और चौथाई बारहवें पर मिलते हैं।'),
+    explore: exploreF8,
   ),
   'F9': LevelStory(
     () => tr('A friend says 1/3 + 1/4 = 2/7. But 2/7 is less than 1/3 alone! What went wrong?',
@@ -245,6 +249,7 @@ final Map<String, LevelStory> stories = {
         'दोनों बारहवें में आए तो बस गिनना था: 4 + 3 = 7 बारहवें। हरों को जोड़ना (3 + 4) बेमतलब था: वे टुकड़ों का आकार हैं, तुम्हारी चीज़ें नहीं।'),
     () => tr('Only add pieces of the same size. Make the denominators match first, then add the numerators. The denominator stays: twelfths plus twelfths are still twelfths.',
         'सिर्फ़ एक जैसे टुकड़े जोड़ो। पहले हर मिलाओ, फिर अंश जोड़ो। हर वही रहता है: बारहवें और बारहवें मिलकर भी बारहवें ही हैं।'),
+    explore: exploreF9,
   ),
   'F10': LevelStory(
     () => tr('There are 40 marbles and you get 1/4. Is that 1/4 of a marble?', '40 कंचे हैं और तुम्हें 1/4 मिलता है। क्या वह एक कंचे का 1/4 है?'),

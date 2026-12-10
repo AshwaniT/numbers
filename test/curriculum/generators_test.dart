@@ -162,6 +162,38 @@ void main() {
       }
     });
 
+    test('every level story with its own explore has valid steps, in both languages', () {
+      for (final lang in AppLanguage.values) {
+        appLanguage = lang;
+        for (final e in stories.entries) {
+          final steps = e.value.explore?.call();
+          if (steps == null) continue;
+          expect(steps, isNotEmpty);
+          for (final q in steps) {
+            checkQuestion(q, '${e.key} explore');
+          }
+        }
+      }
+      appLanguage = AppLanguage.en;
+      expect(['F2', 'F6', 'F7', 'F8', 'F9'].every((id) => stories[id]!.explore != null), isTrue);
+    });
+
+    test('F6-F9 explores match their problems', () {
+      final f6 = stories['F6']!.explore!();
+      expect(f6[0].barTargets, [Fraction(1, 3), Fraction(1, 8)]);
+      expect(f6[1].optionMc, {1: 'MC1', 2: 'MC13'});
+      final f7 = stories['F7']!.explore!();
+      expect(f7[0].barTargets, [Fraction(1, 2), Fraction(1, 2)]);
+      final f8 = stories['F8']!.explore!();
+      expect(f8[0].kind, QKind.recut);
+      expect(f8[0].barCuts, [3, 4]);
+      final f9 = stories['F9']!.explore!();
+      expect(f9[0].barTargets, [Fraction(1, 3), Fraction(2, 7)]);
+      expect(Fraction(2, 7) < Fraction(1, 3), isTrue);
+      expect(f9.last.value, Fraction(7, 12));
+      expect(f9.last.typedMc[Fraction(2, 7)], 'MC2');
+    });
+
     test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {
       final steps = stories['F2']!.explore!();
       expect(steps.length, 2);
