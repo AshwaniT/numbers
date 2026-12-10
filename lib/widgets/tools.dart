@@ -455,8 +455,10 @@ class _CountersToolState extends State<CountersTool> {
 
   @override
   Widget build(BuildContext context) {
-    final size = (widget.total / _groups).ceil();
-    var left = widget.total;
+    // Equal rows of total ÷ rows; any remainder sits apart, in red, so
+    // the picture matches "N left over".
+    final size = widget.total ~/ _groups;
+    final extra = widget.total % _groups;
     return Column(
       children: [
         Row(
@@ -489,8 +491,7 @@ class _CountersToolState extends State<CountersTool> {
         const SizedBox(height: 6),
         for (var g = 0; g < _groups; g++)
           Builder(builder: (context) {
-            final n = left < size ? left : size;
-            left -= n;
+            final n = size;
             final taken = _taken.contains(g);
             return GestureDetector(
               key: ValueKey('group$g'),
@@ -517,7 +518,7 @@ class _CountersToolState extends State<CountersTool> {
                         width: 14,
                         height: 14,
                         decoration: BoxDecoration(
-                          color: n < size ? Colors.red.shade300 : (taken ? Colors.deepOrange : Colors.indigo.shade400),
+                          color: taken ? Colors.deepOrange : Colors.indigo.shade400,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -526,6 +527,22 @@ class _CountersToolState extends State<CountersTool> {
               ),
             );
           }),
+        if (extra > 0)
+          Padding(
+            key: const ValueKey('leftover'),
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(
+              spacing: 3,
+              children: [
+                for (var k = 0; k < extra; k++)
+                  Container(
+                    width: 14,
+                    height: 14,
+                    decoration: BoxDecoration(color: Colors.red.shade300, shape: BoxShape.circle),
+                  ),
+              ],
+            ),
+          ),
         if (!widget.arrange && _equal && _groups > 1)
           Text(tr('Tap groups to take them: ${_taken.length * (widget.total ~/ _groups)} taken', 'समूह लेने के लिए दबाओ: ${_taken.length * (widget.total ~/ _groups)} लिए')),
       ],

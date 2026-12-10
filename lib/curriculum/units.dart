@@ -112,6 +112,7 @@ final Map<String, LevelStory> stories = {
         'मेंढक सिर्फ़ अपने पहाड़े पर पहुँचता है। वे पत्थर उसके गुणज हैं।'),
     () => tr('Multiples of 6 are 6 × 1, 6 × 2, 6 × 3… A number is a multiple of 6 if 6 jumps land exactly on it.',
         '6 के गुणज हैं 6 × 1, 6 × 2, 6 × 3… कोई संख्या 6 का गुणज है अगर 6 की छलाँगें ठीक उस पर पहुँचें।'),
+    explore: exploreW1,
   ),
   'W2': LevelStory(
     () => tr('Two buses leave together, one every 3 minutes and one every 4. When do they leave together again?',
@@ -120,6 +121,7 @@ final Map<String, LevelStory> stories = {
         'दोनों मेंढक एक ही पत्थर पर पहुँचे। वही पहला साझा पत्थर बस वाले सवाल का भी उत्तर है।'),
     () => tr('The first stone both frogs land on is the lowest common multiple (LCM). Later it helps us add 1/3 and 1/4.',
         'पहला पत्थर जिस पर दोनों पहुँचें, लघुत्तम समापवर्त्य (LCM) है। आगे यह 1/3 और 1/4 जोड़ने में काम आएगा।'),
+    explore: exploreW2,
   ),
   'W3': LevelStory(
     () => tr('You have 12 chairs. Can you set them in neat equal rows? In how many ways?',
@@ -128,6 +130,7 @@ final Map<String, LevelStory> stories = {
         'कुछ पंक्तियों से पूरा आयत बनता है, कुछ से जगह बचती है। जो पूरे बैठें, वे गुणनखंड हैं।'),
     () => tr('A factor splits a number into equal rows with nothing left over. 12 = 1×12 = 2×6 = 3×4.',
         'गुणनखंड किसी संख्या को बिना बचे बराबर पंक्तियों में बाँटता है। 12 = 1×12 = 2×6 = 3×4।'),
+    explore: exploreW3,
   ),
   'M1': LevelStory(
     () => tr('The shopkeeper wants ₹287 and your wallet is full of coins. How do you pay without a big pile?',
@@ -136,6 +139,7 @@ final Map<String, LevelStory> stories = {
         'पहले बड़े नोट, फिर छोटे: ट्रे बहुत कम टुकड़ों में भर गई।'),
     () => tr('To use the fewest pieces, always take the biggest note or coin that still fits.',
         'सबसे कम टुकड़ों के लिए हमेशा सबसे बड़ा नोट या सिक्का लो जो अभी भी समा जाए।'),
+    explore: exploreM1,
   ),
   'M2': LevelStory(
     () => tr('You pay ₹500 for a ₹365 bag. The shopkeeper gives ₹125 back. Is that right?',
@@ -144,6 +148,7 @@ final Map<String, LevelStory> stories = {
         'कीमत से दिए गए पैसों तक आगे गिनने से बाक़ी पैसे मिलते हैं।'),
     () => tr('Change = paid − price. Shopkeepers count up: ₹365 → ₹370 → ₹400 → ₹500 is ₹5 + ₹30 + ₹100 = ₹135.',
         'बाक़ी = दिए − कीमत। दुकानदार आगे गिनते हैं: ₹365 → ₹370 → ₹400 → ₹500 = ₹5 + ₹30 + ₹100 = ₹135।'),
+    explore: exploreM2,
   ),
   'F1': LevelStory(
     () => tr('Four friends share one chocolate bar. Riya cuts it, but one piece is huge. Is that fair?',
@@ -292,6 +297,7 @@ final Map<String, LevelStory> stories = {
     () => tr('₹1 is 100 paise, so paise are hundredths of a rupee.', '₹1 = 100 पैसे, तो पैसे रुपये के सौवें भाग हैं।'),
     () => tr('Prices use 2 places for paise. ₹3.5 = ₹3.50 = 3 rupees 50 paise. 3 rupees 5 paise is ₹3.05.',
         'कीमत में पैसों के लिए 2 स्थान। ₹3.5 = ₹3.50 = 3 रुपये 50 पैसे। 3 रुपये 5 पैसे = ₹3.05।'),
+    explore: exploreM3,
   ),
   'D4': LevelStory(
     () => tr('A cricket bowler\'s time is 0.125 seconds faster. How small is that?', 'गेंदबाज़ का समय 0.125 सेकंड कम है। यह कितना छोटा है?'),
@@ -321,6 +327,7 @@ final Map<String, LevelStory> stories = {
     () => tr('Counting up the paise to the next rupee first made it easy.', 'पहले पैसे अगले रुपये तक गिनने से आसान हुआ।'),
     () => tr('With paise: count up to the next rupee (₹63.50 → ₹64 is 50 paise), then to the note (₹64 → ₹100 is ₹36). Change = ₹36.50.',
         'पैसों के साथ: पहले अगले रुपये तक गिनो (₹63.50 → ₹64 = 50 पैसे), फिर नोट तक (₹64 → ₹100 = ₹36)। बाक़ी = ₹36.50।'),
+    explore: exploreM4,
   ),
   'D7': LevelStory(
     () => tr('One notebook costs ₹3.60. How much do 10 cost? A friend says ₹3.600.', 'एक कॉपी ₹3.60 की है। 10 कितने की? दोस्त कहता है ₹3.600।'),

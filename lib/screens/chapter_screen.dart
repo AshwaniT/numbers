@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../curriculum/chapters.dart';
@@ -25,7 +27,7 @@ enum _Stage { problem, explore, solved, reason, result }
 
 class _ChapterScreenState extends State<ChapterScreen> {
   late final Chapter _c = chapters[widget.unit]!;
-  late final _explore = _c.explore();
+  late final _explore = [for (final q in _c.explore()) q.shuffled(Random())];
   late _Stage _stage = _Stage.problem;
   int _step = 0;
   int? _pick;

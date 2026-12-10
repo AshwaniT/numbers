@@ -76,7 +76,26 @@ class VisualView extends StatelessWidget {
                 color: s == 0 ? Colors.green.shade100 : Colors.blueGrey.shade50,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Text(s == 0 ? '🐸' : '$s', style: const TextStyle(fontSize: 12)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(s == 0 ? '🐸' : '$s', style: const TextStyle(fontSize: 12)),
+                  // A dot for each frog that lands here within its jumps.
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      for (var f = 0; f < v.frogs.length; f++)
+                        if (s > 0 && s % v.frogs[f].$1 == 0 && s <= v.frogs[f].$1 * v.frogs[f].$2)
+                          Container(
+                            width: 5,
+                            height: 5,
+                            margin: const EdgeInsets.symmetric(horizontal: 0.5),
+                            decoration: BoxDecoration(color: frogColours[f], shape: BoxShape.circle),
+                          ),
+                    ],
+                  ),
+                ],
+              ),
             ),
         ],
       ),

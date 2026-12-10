@@ -81,8 +81,8 @@ final List<Misconception> _all = [
     () => tr('Reads ₹3.5 as 3 rupees 5 paise',
         '₹3.5 को 3 रुपये 5 पैसे पढ़ता है'),
     () => tr(
-        '₹3.5 is ₹3.50: the 5 is 5 tenths of a rupee, that is 50 paise.',
-        '₹3.5 = ₹3.50: 5 का मतलब रुपये के 5 दसवें, यानी 50 पैसे।'),
+        'Paise take 2 places after the point: 50 paise is .50 and 5 paise is .05. One digit after the point is tenths of a rupee, so .5 means 50 paise.',
+        'पैसे बिंदु के बाद 2 स्थान लेते हैं: 50 पैसे = .50 और 5 पैसे = .05। बिंदु के बाद एक अंक रुपये का दसवाँ है, तो .5 मतलब 50 पैसे।'),
   ),
   Misconception(
     'MC9',

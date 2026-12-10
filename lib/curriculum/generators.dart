@@ -111,8 +111,8 @@ Question genW1(Random r, int i) {
         frogs: [s],
         stoneTarget: s * k,
         hints: [
-          tr('Tap the frog to make it jump. Count the jumps.',
-              'मेंढक को दबाओ, वह कूदेगा। छलाँगें गिनो।'),
+          tr('Press Jump $s to make it hop. Count the jumps.',
+              '"$s कूदो" दबाओ, वह कूदेगा। छलाँगें गिनो।'),
           tr('$k jumps of $s is $k × $s.', '$s की $k छलाँगें = $k × $s।'),
         ],
         explain: tr('$k jumps of $s land on ${s * k}.',

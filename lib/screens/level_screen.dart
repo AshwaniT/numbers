@@ -62,7 +62,7 @@ class _LevelScreenState extends State<LevelScreen> {
       _qs = s.challenge(_level, _rng);
       _phase = LevelPhase.challenge;
     } else {
-      _explore = _story?.explore?.call() ?? [_level.gen(Random(_level.id.hashCode), 0)];
+      _explore = [for (final q in _story?.explore?.call() ?? [_level.gen(Random(_level.id.hashCode), 0)]) q.shuffled(_rng)];
       _phase = s.progress.introSeen.contains(_level.id) ? LevelPhase.start : LevelPhase.problem;
     }
   }

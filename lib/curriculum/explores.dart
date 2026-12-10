@@ -1016,3 +1016,269 @@ List<Question> exploreC4() => [
         '1/2 = 50%, 0.45 = 45%, और 40%। एक रूप में लिखो तो 1/2 साफ़ सबसे बड़ा।'),
   ),
 ];
+
+// ------------------------------------------------- Multiples and money
+
+/// W1: a frog hops 6 at a time. Will it land on 40?
+List<Question> exploreW1() => [
+  Question(
+    prompt: tr('Make the 6-frog jump along. Tap the last stone it lands on before 40.',
+        '6 वाले मेंढक को कुदाते जाओ। 40 से पहले वह जिस आख़िरी पत्थर पर पहुँचे, उसे दबाओ।'),
+    kind: QKind.stone,
+    stoneMax: 48,
+    frogs: const [6],
+    stoneTarget: 36,
+    hints: [
+      tr('Press Jump 6 to make it hop.', '"6 कूदो" दबाओ, वह कूदेगा।'),
+      tr('6, 12, 18, 24, 30, …', '6, 12, 18, 24, 30, …'),
+    ],
+  ),
+  Question(
+    prompt: tr('So does the 6-frog ever land on 40?', 'तो क्या 6 वाला मेंढक कभी 40 पर पहुँचेगा?'),
+    kind: QKind.choice,
+    visual: const FrogsVisual(48, [(6, 7)]),
+    options: [
+      tr('No: it goes from 36 to 42', 'नहीं: वह 36 से 42 पर जाता है'),
+      tr('Yes: if it keeps jumping', 'हाँ: अगर कूदता रहे'),
+    ],
+    answer: 0,
+    hints: [
+      tr('Where does it land after 36?', '36 के बाद वह कहाँ पहुँचता है?'),
+      tr('36 + 6 = ?', '36 + 6 = ?'),
+    ],
+    explain: tr('40 is not in the 6 times table: 6 × 6 = 36 and 6 × 7 = 42. The frog jumps right over it.',
+        '40, 6 के पहाड़े में नहीं: 6 × 6 = 36 और 6 × 7 = 42। मेंढक उसके ऊपर से कूद जाता है।'),
+  ),
+  typed(
+    tr('No jumping now: the frog lands on 54. How many jumps? 6 × ? = 54', 'अब बिना कुदाए: मेंढक 54 पर पहुँचा। कितनी छलाँगें? 6 × ? = 54'),
+    Fraction(9, 1),
+    hints: [
+      tr('Use the 6 times table.', '6 का पहाड़ा लो।'),
+      tr('6 × 8 = 48. One more jump?', '6 × 8 = 48। एक और छलाँग?'),
+    ],
+    explain: tr('6 × 9 = 54, so 54 is a multiple of 6. The times table answers it without counting stones.',
+        '6 × 9 = 54, तो 54, 6 का गुणज है। पहाड़ा बिना पत्थर गिने बता देता है।'),
+  ),
+];
+
+/// W2: buses every 3 and every 4 minutes.
+List<Question> exploreW2() => [
+  Question(
+    prompt: tr('The 3-frog is the 3-minute bus and the 4-frog is the 4-minute bus. Jump both. Tap the first stone they both land on.',
+        '3 वाला मेंढक 3 मिनट वाली बस है और 4 वाला 4 मिनट वाली। दोनों को कुदाओ। पहला पत्थर दबाओ जिस पर दोनों पहुँचें।'),
+    kind: QKind.stone,
+    stoneMax: 24,
+    frogs: const [3, 4],
+    stoneTarget: 12,
+    hints: [
+      tr('Look for a stone with both colours.', 'दोनों रंगों वाला पत्थर ढूँढो।'),
+      tr('3, 6, 9, 12… and 4, 8, 12…', '3, 6, 9, 12… और 4, 8, 12…'),
+    ],
+  ),
+  Question(
+    prompt: tr('So when do the buses leave together again?', 'तो बसें फिर साथ कब चलेंगी?'),
+    kind: QKind.choice,
+    visual: const FrogsVisual(24, [(3, 4), (4, 3)]),
+    options: [
+      tr('After 12 minutes', '12 मिनट बाद'),
+      tr('After 7 minutes (3 + 4)', '7 मिनट बाद (3 + 4)'),
+      tr('After 24 minutes', '24 मिनट बाद'),
+    ],
+    answer: 0,
+    hints: [
+      tr('The stone number is the minute.', 'पत्थर की संख्या ही मिनट है।'),
+      tr('Is 7 in the 3 times table?', 'क्या 7, 3 के पहाड़े में है?'),
+    ],
+    explain: tr('12 is the first number in both the 3 and 4 times tables. 24 is shared too, but it comes later.',
+        '12, 3 और 4 दोनों के पहाड़ों में पहली संख्या है। 24 भी साझा है, पर बाद में आता है।'),
+  ),
+];
+
+/// W3: 12 chairs in neat equal rows.
+List<Question> exploreW3() => [
+  Question(
+    prompt: tr('Set the 12 chairs in 3 equal rows.', '12 कुर्सियों को 3 बराबर पंक्तियों में रखो।'),
+    kind: QKind.arrange,
+    counters: 12,
+    counterTarget: 3,
+    hints: [
+      tr('Use − and + to change the rows.', 'पंक्तियाँ बदलने के लिए − और + दबाओ।'),
+      tr('3 rows of 4.', '4 की 3 पंक्तियाँ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Can 12 chairs make 5 equal rows?', 'क्या 12 कुर्सियाँ 5 बराबर पंक्तियाँ बना सकती हैं?'),
+    kind: QKind.choice,
+    options: [
+      tr('No: 5 rows of 2 make 10, not 12', 'नहीं: 2 की 5 पंक्तियाँ = 10, 12 नहीं'),
+      tr('Yes: 5 rows of 2 make 12', 'हाँ: 2 की 5 पंक्तियाँ = 12'),
+    ],
+    answer: 0,
+    hints: [
+      tr('5 × 2 = ? and 5 × 3 = ?', '5 × 2 = ? और 5 × 3 = ?'),
+      tr('Neither is 12.', 'कोई भी 12 नहीं।'),
+    ],
+    explain: tr('5 rows of 2 is 10 and 2 chairs are left over; 5 rows of 3 would need 15. 12 is not in the 5 times table, so 5 is not a factor of 12.', '2 की 5 पंक्तियाँ = 10, 2 कुर्सियाँ बचीं; 3 की 5 पंक्तियों के लिए 15 चाहिए। 12, 5 के पहाड़े में नहीं, तो 5, 12 का गुणनखंड नहीं।'),
+  ),
+  Question(
+    prompt: tr('Which row counts all work for 12 chairs?', '12 कुर्सियों के लिए कौन-सी पंक्ति गिनतियाँ चलती हैं?'),
+    kind: QKind.choice,
+    options: [
+      '1, 2, 3, 4, 6, 12',
+      '2, 4, 6, 8, 10, 12',
+      '1, 2, 3, 4, 5, 6',
+    ],
+    answer: 0,
+    hints: [
+      tr('A row count works if 12 ÷ it leaves nothing over.', 'पंक्ति गिनती तब चलती है जब 12 ÷ उससे कुछ न बचे।'),
+      tr('Try 8: 12 ÷ 8 leaves 4.', '8 लो: 12 ÷ 8 में 4 बचते हैं।'),
+    ],
+    explain: tr('12 = 1 × 12 = 2 × 6 = 3 × 4. Those are the factors of 12. 8 and 10 are just even numbers.',
+        '12 = 1 × 12 = 2 × 6 = 3 × 4। ये 12 के गुणनखंड हैं। 8 और 10 बस सम संख्याएँ हैं।'),
+  ),
+];
+
+/// M1: pay ₹287 without a big pile of coins.
+List<Question> exploreM1() => [
+  Question(
+    prompt: tr('To pay ₹287, which note or coin do you put down first?', '₹287 देने के लिए पहले कौन-सा नोट या सिक्का रखोगे?'),
+    kind: QKind.choice,
+    options: ['₹200', '₹500', '₹100', '₹1'],
+    answer: 0,
+    hints: [
+      tr('The biggest note that is not more than ₹287.', 'सबसे बड़ा नोट जो ₹287 से ज़्यादा न हो।'),
+      tr('₹500 is too much.', '₹500 ज़्यादा है।'),
+    ],
+    explain: tr('₹200 is the biggest note that fits. Then ₹87 is left.', '₹200 सबसे बड़ा नोट है जो समाता है। फिर ₹87 बचते हैं।'),
+  ),
+  Question(
+    prompt: tr('Now pay all of ₹287 with the fewest notes and coins.', 'अब पूरे ₹287 सबसे कम नोट और सिक्कों से दो।'),
+    kind: QKind.money,
+    moneyTarget: 28700,
+    fewest: true,
+    hints: [
+      tr('After ₹200, the biggest that fits in ₹87.', '₹200 के बाद, ₹87 में समाने वाला सबसे बड़ा।'),
+      tr('₹200 + ₹50 + ₹20 + ₹10 + ₹5 + ₹2: 6 pieces.', '₹200 + ₹50 + ₹20 + ₹10 + ₹5 + ₹2: 6 टुकड़े।'),
+    ],
+    explain: tr('6 pieces instead of 287 one-rupee coins!', '287 एक-रुपये के सिक्कों की जगह 6 टुकड़े!'),
+  ),
+];
+
+/// M2: ₹500 for a ₹365 bag; the shopkeeper gives ₹125.
+List<Question> exploreM2() => [
+  typed(
+    tr('Count up from the price. ₹365 → ₹400 is how much?', 'कीमत से आगे गिनो। ₹365 → ₹400 कितना है?'),
+    Fraction(35, 1),
+    prefix: '₹',
+    visual: MoneyVisual(tags: [(tr('Bag', 'बैग'), 36500)], tray: const [50000]),
+    hints: [
+      tr('₹365 → ₹370 is ₹5.', '₹365 → ₹370 = ₹5।'),
+      tr('Then ₹370 → ₹400 is ₹30.', 'फिर ₹370 → ₹400 = ₹30।'),
+    ],
+  ),
+  typed(
+    tr('Then ₹400 → ₹500 is ₹100. So the change is ?', 'फिर ₹400 → ₹500 = ₹100। तो बाक़ी कितना?'),
+    Fraction(135, 1),
+    prefix: '₹',
+    hints: [
+      tr('Add the jumps.', 'छलाँगें जोड़ो।'),
+      tr('₹35 + ₹100 = ?', '₹35 + ₹100 = ?'),
+    ],
+    explain: tr('₹365 + ₹135 = ₹500. Check by adding back!', '₹365 + ₹135 = ₹500। वापस जोड़कर जाँचो!'),
+  ),
+  Question(
+    prompt: tr('The shopkeeper gave ₹125. Was that right?', 'दुकानदार ने ₹125 दिए। क्या सही था?'),
+    kind: QKind.choice,
+    options: [
+      tr('No: ₹10 too little', 'नहीं: ₹10 कम'),
+      tr('Yes: ₹125 is right', 'हाँ: ₹125 सही है'),
+      tr('No: ₹10 too much', 'नहीं: ₹10 ज़्यादा'),
+    ],
+    answer: 0,
+    hints: [
+      tr('The change should be ₹135.', 'बाक़ी ₹135 होने चाहिए।'),
+      tr('₹135 − ₹125 = ?', '₹135 − ₹125 = ?'),
+    ],
+    explain: tr('₹365 + ₹125 = ₹490, not ₹500. You are owed ₹10 more.', '₹365 + ₹125 = ₹490, ₹500 नहीं। तुम्हें ₹10 और मिलने चाहिए।'),
+  ),
+];
+
+/// M3: a tag says ₹3.5. Is that 3 rupees and 5 paise?
+List<Question> exploreM3() => [
+  Question(
+    prompt: tr('The grid is ₹1: each square is 1 paisa. ₹3.5 is ₹3 and 0.5 of a rupee. Shade that 0.5.',
+        'ग्रिड ₹1 है: हर खाना 1 पैसा। ₹3.5 = ₹3 और रुपये का 0.5। वह 0.5 रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 50,
+    readout: NumForm.fraction,
+    hints: [
+      tr('0.5 is 5 tenths: 5 columns.', '0.5 = 5 दसवें: 5 स्तंभ।'),
+      tr('That is 50 squares.', 'यह 50 खाने हैं।'),
+    ],
+    explain: tr('0.5 of a rupee is 50 of the 100 paise.', 'रुपये का 0.5 = 100 में से 50 पैसे।'),
+  ),
+  Question(
+    prompt: tr('So is ₹3.5 three rupees and 5 paise?', 'तो क्या ₹3.5 तीन रुपये 5 पैसे है?'),
+    kind: QKind.choice,
+    visual: const GridVisual([50], labels: ['₹0.5']),
+    options: [
+      tr('No: it is 3 rupees 50 paise', 'नहीं: यह 3 रुपये 50 पैसे है'),
+      tr('Yes: 3 rupees 5 paise', 'हाँ: 3 रुपये 5 पैसे'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC8'},
+    hints: [
+      tr('How many squares did you shade?', 'तुमने कितने खाने रंगे?'),
+      tr('Each square is 1 paisa.', 'हर खाना 1 पैसा।'),
+    ],
+    explain: tr('₹3.5 = ₹3.50 = 3 rupees 50 paise.', '₹3.5 = ₹3.50 = 3 रुपये 50 पैसे।'),
+  ),
+  Question(
+    prompt: tr('Which price is 3 rupees and 5 paise?', '3 रुपये 5 पैसे कौन-सी कीमत है?'),
+    kind: QKind.choice,
+    visual: const GridVisual([5], labels: ['5 paise']),
+    options: ['₹3.05', '₹3.5', '₹3.50'],
+    answer: 0,
+    optionMc: const {1: 'MC8'},
+    hints: [
+      tr('5 paise is 5 hundredths: 2 places after the point.', '5 पैसे = 5 सौवें: बिंदु के बाद 2 स्थान।'),
+      tr('5 hundredths = 0.05.', '5 सौवें = 0.05।'),
+    ],
+    explain: tr('5 paise is 0.05 of a rupee, so it is ₹3.05.', '5 पैसे रुपये का 0.05 है, तो ₹3.05।'),
+  ),
+];
+
+/// M4: bill ₹63.50, you give ₹100.
+List<Question> exploreM4() => [
+  typed(
+    tr('Count up the paise first. ₹63.50 → ₹64 is how many paise?', 'पहले पैसे गिनो। ₹63.50 → ₹64 कितने पैसे?'),
+    Fraction(50, 1),
+    suffix: tr(' paise', ' पैसे'),
+    visual: MoneyVisual(tags: [(tr('Bill', 'बिल'), 6350)], tray: const [10000]),
+    hints: [
+      tr('₹1 = 100 paise.', '₹1 = 100 पैसे।'),
+      tr('You have 50 paise. How many more to make 100?', '50 पैसे हैं। 100 के लिए और कितने?'),
+    ],
+  ),
+  typed(
+    tr('Now ₹64 → ₹100 is how many rupees?', 'अब ₹64 → ₹100 कितने रुपये?'),
+    Fraction(36, 1),
+    prefix: '₹',
+    hints: [
+      tr('₹64 → ₹70 is ₹6.', '₹64 → ₹70 = ₹6।'),
+      tr('Then ₹70 → ₹100 is ₹30.', 'फिर ₹70 → ₹100 = ₹30।'),
+    ],
+  ),
+  typed(
+    tr('Put them together: ₹36 and 50 paise. The change is ₹?', 'साथ रखो: ₹36 और 50 पैसे। बाक़ी ₹?'),
+    Fraction.paise(3650),
+    forms: const {NumForm.decimal, NumForm.whole},
+    prefix: '₹',
+    mc: {Fraction.paise(3605): 'MC8'},
+    hints: [
+      tr('50 paise is ₹0.50.', '50 पैसे = ₹0.50।'),
+      tr('₹36 + ₹0.50 = ?', '₹36 + ₹0.50 = ?'),
+    ],
+    explain: tr('₹63.50 + ₹36.50 = ₹100.', '₹63.50 + ₹36.50 = ₹100।'),
+  ),
+];

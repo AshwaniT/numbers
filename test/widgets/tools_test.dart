@@ -91,6 +91,25 @@ void main() {
     expect(v, (4, 10, true));
   });
 
+  testWidgets('rows: 12 in 5 rows shows 5 rows of 2 and 2 left over', (t) async {
+    (int, int, bool) v = (1, 0, true);
+    await t.pumpWidget(host(CountersTool(total: 12, arrange: true, onChanged: (x) => v = x)));
+    for (var i = 0; i < 4; i++) {
+      await t.tap(find.byKey(const ValueKey('groupsMore')));
+      await t.pump();
+    }
+    expect(v.$3, isFalse);
+    expect(find.text('Not equal! 2 left over.'), findsOneWidget);
+    int dots(Finder f) => t
+        .widgetList<Container>(find.descendant(of: f, matching: find.byType(Container)))
+        .where((c) => (c.decoration as BoxDecoration?)?.shape == BoxShape.circle)
+        .length;
+    for (var g = 0; g < 5; g++) {
+      expect(dots(find.byKey(ValueKey('group$g'))), 2);
+    }
+    expect(dots(find.byKey(const ValueKey('leftover'))), 2);
+  });
+
   testWidgets('money tray adds notes', (t) async {
     List<int> m = const [];
     await t.pumpWidget(host(MoneyTool(onChanged: (x) => m = List.of(x))));
@@ -163,14 +182,22 @@ void main() {
 
     // "The same" shows the MC13 feedback, then Riya is right.
     expect(find.text('Step 2 of 2'), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('opt2')));
+    // Options are shuffled on screen, so find them by their text.
+    Finder opt(String text) => find
+        .ancestor(
+          of: find.text(text),
+          matching: find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key as ValueKey<String>).value.startsWith('opt')),
+        )
+        .first;
+    await t.ensureVisible(opt('The same: both ate 3'));
+    await t.tap(opt('The same: both ate 3'));
     await t.pump();
     await t.ensureVisible(find.byKey(const ValueKey('check')));
     await t.tap(find.byKey(const ValueKey('check')));
     await t.pump();
     expect(find.textContaining('not the same pieces'), findsOneWidget);
-    await t.ensureVisible(find.byKey(const ValueKey('opt0')));
-    await t.tap(find.byKey(const ValueKey('opt0')));
+    await t.ensureVisible(opt('Riya'));
+    await t.tap(opt('Riya'));
     await t.pump();
     await t.ensureVisible(find.byKey(const ValueKey('check')));
     await t.tap(find.byKey(const ValueKey('check')));

@@ -247,6 +247,49 @@ class Question {
     ...?fix?.invites,
   };
 
+  /// This question with its choice options in a random order, the answer
+  /// and misconception tags moved with them. Explore steps are written
+  /// right-answer-first; this keeps a child from learning "tap the first".
+  Question shuffled(Random r) {
+    if (kind != QKind.choice || options.length < 2) return this;
+    final order = [for (var i = 0; i < options.length; i++) i]..shuffle(r);
+    return Question(
+      prompt: prompt,
+      kind: kind,
+      visual: visual,
+      options: [for (final i in order) options[i]],
+      answer: order.indexOf(answer),
+      optionMc: {for (final e in optionMc.entries) order.indexOf(e.key): e.value},
+      value: value,
+      forms: forms,
+      typedMc: typedMc,
+      prefix: prefix,
+      suffix: suffix,
+      barCuts: barCuts,
+      barStart: barStart,
+      barTargets: barTargets,
+      canSplit: canSplit,
+      barLabels: barLabels,
+      gridTarget: gridTarget,
+      grids: grids,
+      line: line,
+      lineTarget: lineTarget,
+      stoneMax: stoneMax,
+      frogs: frogs,
+      stoneTarget: stoneTarget,
+      counters: counters,
+      counterTarget: counterTarget,
+      moneyTarget: moneyTarget,
+      fewest: fewest,
+      hints: hints,
+      explain: explain,
+      proof: proof,
+      fix: fix,
+      readout: readout,
+      readoutAll: readoutAll,
+    );
+  }
+
   /// Same-question check, so a challenge doesn't repeat practice.
   String get key => '$kind|$prompt|${options.join(',')}';
 }

@@ -179,6 +179,7 @@ void main() {
       expect([for (var n = 1; n <= 8; n++) 'D$n'].every((id) => stories[id]!.explore != null), isTrue);
       expect(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'M5', 'M6'].every((id) => stories[id]!.explore != null), isTrue);
       expect(['C1', 'C2', 'C3', 'C4'].every((id) => stories[id]!.explore != null), isTrue);
+      expect(['W1', 'W2', 'W3', 'M1', 'M2', 'M3', 'M4'].every((id) => stories[id]!.explore != null), isTrue);
     });
 
     test('F6-F9 explores match their problems', () {
@@ -300,6 +301,45 @@ void main() {
       expect([c4[0].gridTarget, c4[1].gridTarget], [50, 45]);
       expect(c4[2].options[c4[2].answer], '1/2');
       expect(c4[2].optionMc, {1: 'MC4'});
+    });
+
+    test('Multiples and money explores match their problems', () {
+      Fraction w(int n) => Fraction(n, 1);
+      final w1 = stories['W1']!.explore!();
+      expect(w1[0].stoneTarget, 36);
+      expect(40 % 6, isNot(0));
+      expect(w1[2].value, w(54 ~/ 6));
+      final w2 = stories['W2']!.explore!();
+      expect(w2[0].stoneTarget, lcm(3, 4));
+      final w3 = stories['W3']!.explore!();
+      expect(12 % w3[0].counterTarget, 0);
+      expect(w3[2].options[w3[2].answer], [for (var k = 1; k <= 12; k++) if (12 % k == 0) k].join(', '));
+      final m1 = stories['M1']!.explore!();
+      expect(m1[1].moneyTarget, 28700);
+      expect(fewestPieces(28700), 6);
+      final m2 = stories['M2']!.explore!();
+      expect(m2[0].value! + w(100), m2[1].value);
+      expect(m2[1].value, w(500 - 365));
+      final m3 = stories['M3']!.explore!();
+      expect(m3[0].gridTarget, 50);
+      expect(m3[1].optionMc, {1: 'MC8'});
+      expect(m3[2].options[m3[2].answer], '₹3.05');
+      final m4 = stories['M4']!.explore!();
+      expect(m4[2].value, Fraction.paise(10000 - 6350));
+    });
+
+    test('explore options are shuffled on screen, answer and tags kept', () {
+      final q = stories['P2']!.explore!()[2];
+      final firsts = <String>{};
+      for (var seed = 0; seed < 20; seed++) {
+        final s = q.shuffled(Random(seed));
+        expect(s.options.toSet(), q.options.toSet());
+        expect(s.options[s.answer], q.options[q.answer]);
+        expect({for (final e in s.optionMc.entries) s.options[e.key]: e.value},
+            {for (final e in q.optionMc.entries) q.options[e.key]: e.value});
+        firsts.add(s.options.first);
+      }
+      expect(firsts.length, greaterThan(1));
     });
 
     test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {
