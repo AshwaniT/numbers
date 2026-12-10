@@ -270,6 +270,7 @@ final Map<String, LevelStory> stories = {
         'पट्टी 10 में कटी हो तो हर टुकड़ा एक दसवाँ है: हम उसे 0.1 लिखते हैं।'),
     () => tr('The first place after the point counts tenths. 7 tenths = 0.7.', 'बिंदु के बाद पहला स्थान दसवें गिनता है। 7 दसवें = 0.7।'),
     glimpse: () => tr('A glimpse: 3/10 and 0.3 are the same amount.', 'एक झलक: 3/10 और 0.3 एक ही मात्रा हैं।'),
+    explore: exploreD1,
   ),
   'D2': LevelStory(
     () => tr('A sign says the shop is 3.12 km away. Is it about 3 km or about 12 km?',
@@ -277,12 +278,14 @@ final Map<String, LevelStory> stories = {
     () => tr('Zooming in between 3 and 4 showed 3.12 sits just past 3.', '3 और 4 के बीच ज़ूम करने पर 3.12 बस 3 से थोड़ा आगे दिखा।'),
     () => tr('The number before the point is wholes, after it are parts of one more whole. 2.3 = 2 wholes and 3 tenths.',
         'बिंदु से पहले पूरे हैं, बाद में एक और पूरे के भाग। 2.3 = 2 पूरे और 3 दसवें।'),
+    explore: exploreD2,
   ),
   'D3': LevelStory(
     () => tr('Tenths are too big to show 45 parts of 100. We need smaller pieces!', '100 में से 45 भाग दिखाने के लिए दसवें बहुत बड़े हैं। छोटे टुकड़े चाहिए!'),
     () => tr('The grid cut each tenth into 10: now every square is a hundredth.', 'ग्रिड ने हर दसवें को 10 में काटा: अब हर खाना एक सौवाँ है।'),
     () => tr('The second place after the point counts hundredths. 0.45 = 4 tenths and 5 hundredths = 45 squares. 0.07 is only 7 squares.',
         'बिंदु के बाद दूसरा स्थान सौवें गिनता है। 0.45 = 4 दसवें और 5 सौवें = 45 खाने। 0.07 सिर्फ़ 7 खाने।'),
+    explore: exploreD3,
   ),
   'M3': LevelStory(
     () => tr('A tag says ₹3.5. Is that 3 rupees and 5 paise?', 'एक टैग पर ₹3.5 लिखा है। क्या यह 3 रुपये 5 पैसे है?'),
@@ -295,6 +298,7 @@ final Map<String, LevelStory> stories = {
     () => tr('One more zoom cut each hundredth into 10 more: thousandths.', 'एक और ज़ूम से हर सौवाँ 10 में कटा: हज़ारवें।'),
     () => tr('The third place counts thousandths. 0.125 = 125 thousandths, which is less than 0.13 = 130 thousandths.',
         'तीसरा स्थान हज़ारवें गिनता है। 0.125 = 125 हज़ारवें, जो 0.13 = 130 हज़ारवें से कम है।'),
+    explore: exploreD4,
   ),
   'D5': LevelStory(
     () => tr('Aman says 0.45 m is longer than 0.5 m because 45 is bigger than 5. Is he right?',
@@ -302,6 +306,7 @@ final Map<String, LevelStory> stories = {
     () => tr('Shading both showed 0.5 covers 50 squares and 0.45 only 45.', 'दोनों रंगने पर 0.5 = 50 खाने और 0.45 = सिर्फ़ 45।'),
     () => tr('Compare place by place from the left: tenths first. Or write both with the same number of digits: 0.50 > 0.45.',
         'बाएँ से स्थान-दर-स्थान मिलाओ: पहले दसवें। या दोनों को उतने ही अंकों में लिखो: 0.50 > 0.45।'),
+    explore: exploreD5,
   ),
   'D6': LevelStory(
     () => tr('0.6 L of juice plus 0.5 L. A friend says 0.11 L. That is less than either jug!',
@@ -309,6 +314,7 @@ final Map<String, LevelStory> stories = {
     () => tr('11 tenths would not fit in one grid: 10 of them made a whole.', '11 दसवें एक ग्रिड में नहीं समाए: उनमें से 10 ने एक पूरा बनाया।'),
     () => tr('Line up the points and add place by place. 10 tenths make 1 whole, so carry it: 0.6 + 0.5 = 1.1.',
         'बिंदु एक सीध में रखो और स्थान-दर-स्थान जोड़ो। 10 दसवें = 1 पूरा, हासिल ले जाओ: 0.6 + 0.5 = 1.1।'),
+    explore: exploreD6,
   ),
   'M4': LevelStory(
     () => tr('Your bill is ₹63.50 and you give ₹100. How much should come back?', 'बिल ₹63.50 है और तुम ₹100 देते हो। कितना वापस आना चाहिए?'),
@@ -321,6 +327,7 @@ final Map<String, LevelStory> stories = {
     () => tr('×10 slid every digit one place to the left: 3.6 became 36.', '×10 ने हर अंक को एक स्थान बाएँ खिसकाया: 3.6 बना 36।'),
     () => tr('×10 moves every digit one place left; ÷10 moves it one place right. Adding a zero after the point changes nothing.',
         '×10 हर अंक को एक स्थान बाएँ ले जाता है; ÷10 दाएँ। बिंदु के बाद शून्य लगाने से कुछ नहीं बदलता।'),
+    explore: exploreD7,
   ),
   'D8': LevelStory(
     () => tr('The scale says 2.76 kg. Grandma just wants to know "about how much". What do we tell her?',
@@ -328,6 +335,7 @@ final Map<String, LevelStory> stories = {
     () => tr('On the zoomed line, 2.76 is closer to 2.8 than to 2.7.', 'ज़ूम की हुई रेखा पर 2.76, 2.7 से ज़्यादा 2.8 के पास है।'),
     () => tr('To round, find the two neighbours and pick the nearer one. Halfway (5) or more goes up.',
         'पूर्णांकन के लिए दोनों पड़ोसी ढूँढो और पास वाला चुनो। बीच (5) या ज़्यादा हो तो ऊपर।'),
+    explore: exploreD8,
   ),
   'P1': LevelStory(
     () => tr('Riya scored 18 out of 20 and Aman 40 out of 50. Different totals — how can we compare?',

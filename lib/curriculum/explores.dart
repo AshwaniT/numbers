@@ -296,3 +296,281 @@ List<Question> exploreF10() => [
         '40 का 1/4 = 4 बराबर समूहों में से एक: 40 ÷ 4 = 10 कंचे।'),
   ),
 ];
+
+// ------------------------------------------------------------- Decimals
+
+Fraction _dec(int n, int places) => Fraction.decimal(n, places);
+
+/// D1: a pencil is 7 small marks past 0, and 10 marks make 1 cm.
+List<Question> exploreD1() => [
+  Question(
+    prompt: tr('This bar is 1 cm, cut into 10 small marks. Shade the 7 marks the pencil covers.',
+        'यह पट्टी 1 सेमी है, 10 छोटे निशानों में कटी। पेंसिल जितने 7 निशान ढकती है, रंगो।'),
+    kind: QKind.shadeBar,
+    barCuts: const [10],
+    barTargets: [_dec(7, 1)],
+    readout: NumForm.decimal,
+    hints: [
+      tr('Each mark is one tenth of a cm.', 'हर निशान एक सेमी का दसवाँ भाग है।'),
+      tr('Tap 7 pieces.', '7 टुकड़े दबाओ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('So how long is the pencil?', 'तो पेंसिल कितनी लंबी है?'),
+    kind: QKind.choice,
+    visual: BarsVisual([(_dec(7, 1), 10)]),
+    options: ['0.7 cm', '7 cm', '0.07 cm'],
+    answer: 0,
+    hints: [
+      tr('It is less than 1 cm: only 7 of the 10 marks.', 'यह 1 सेमी से कम है: 10 में से सिर्फ़ 7 निशान।'),
+      tr('7 tenths is written 0.7.', '7 दसवें = 0.7।'),
+    ],
+    explain: tr('7 tenths of a cm = 0.7 cm. The first place after the point counts tenths.',
+        '7 दसवें सेमी = 0.7 सेमी। बिंदु के बाद पहला स्थान दसवें गिनता है।'),
+  ),
+];
+
+/// D2: the shop is 3.12 km away. About 3 km or about 12 km?
+List<Question> exploreD2() => [
+  Question(
+    prompt: tr('Put 3.12 on the line. Tap between 3 and 4 to zoom in, then between 3.1 and 3.2.',
+        'रेखा पर 3.12 रखो। 3 और 4 के बीच दबाकर ज़ूम करो, फिर 3.1 और 3.2 के बीच।'),
+    kind: QKind.line,
+    line: LineSpec(Fraction.zero, Fraction(5, 1), 5, zoom: true, labels: NumForm.decimal),
+    lineTarget: _dec(312, 2),
+    readout: NumForm.decimal,
+    hints: [
+      tr('3.12 is between 3 and 4. Zoom in there first.', '3.12, 3 और 4 के बीच है। पहले वहाँ ज़ूम करो।'),
+      tr('Then zoom between 3.1 and 3.2 and count 2 small steps.', 'फिर 3.1 और 3.2 के बीच ज़ूम करो और 2 छोटे कदम गिनो।'),
+    ],
+  ),
+  Question(
+    prompt: tr('So is the shop about 3 km or about 12 km away?', 'तो दुकान लगभग 3 किमी दूर है या 12 किमी?'),
+    kind: QKind.choice,
+    visual: LineVisual(Fraction(3, 1), Fraction(4, 1), 10, [(_dec(312, 2), '3.12')]),
+    options: [tr('About 3 km', 'लगभग 3 किमी'), tr('About 12 km', 'लगभग 12 किमी')],
+    answer: 0,
+    optionMc: const {1: 'MC5'},
+    hints: [
+      tr('3.12 sat just past 3, before 4.', '3.12 बस 3 से थोड़ा आगे था, 4 से पहले।'),
+      tr('The 12 after the point is a part of one more km, not 12 km.', 'बिंदु के बाद का 12 एक और किमी का भाग है, 12 किमी नहीं।'),
+    ],
+    explain: tr('3.12 = 3 whole km and a small part of the next one.', '3.12 = 3 पूरे किमी और अगले का छोटा भाग।'),
+  ),
+];
+
+/// D3: tenths are too big to show 45 parts of 100.
+List<Question> exploreD3() => [
+  Question(
+    prompt: tr('The grid cuts every tenth (a column) into 10 squares. Shade 45 squares of the 100.',
+        'ग्रिड हर दसवें (एक स्तंभ) को 10 खानों में काटता है। 100 में से 45 खाने रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 45,
+    readout: NumForm.decimal,
+    hints: [
+      tr('Shade 4 full columns: that is 40.', '4 पूरे स्तंभ रंगो: वह 40 है।'),
+      tr('Then 5 more squares.', 'फिर 5 खाने और।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Each square is one hundredth. How do we write 45 hundredths?', 'हर खाना एक सौवाँ है। 45 सौवें कैसे लिखें?'),
+    kind: QKind.choice,
+    visual: const GridVisual([45]),
+    options: ['0.45', '4.5', '0.045'],
+    answer: 0,
+    hints: [
+      tr('It is less than 1 whole grid.', 'यह 1 पूरे ग्रिड से कम है।'),
+      tr('4 tenths (columns) and 5 hundredths (squares).', '4 दसवें (स्तंभ) और 5 सौवें (खाने)।'),
+    ],
+    explain: tr('0.45 = 4 tenths and 5 hundredths. The second place after the point counts hundredths.',
+        '0.45 = 4 दसवें और 5 सौवें। बिंदु के बाद दूसरा स्थान सौवें गिनता है।'),
+  ),
+  Question(
+    prompt: tr('Which one is only 7 squares?', 'कौन-सा सिर्फ़ 7 खाने है?'),
+    kind: QKind.choice,
+    visual: const GridVisual([70, 7], labels: ['?', '?']),
+    options: ['0.07', '0.7'],
+    answer: 0,
+    hints: [
+      tr('0.7 is 7 tenths: 7 whole columns.', '0.7 = 7 दसवें: 7 पूरे स्तंभ।'),
+      tr('7 hundredths needs a 0 in the tenths place.', '7 सौवें में दसवें के स्थान पर 0 चाहिए।'),
+    ],
+    proof: const GridVisual([70, 7], labels: ['0.7', '0.07']),
+  ),
+];
+
+/// D4: a bowler is 0.125 seconds faster. How small is that?
+List<Question> exploreD4() => [
+  Question(
+    prompt: tr('Find 0.125 on the line. Zoom in twice: first between 0.1 and 0.2, then between 0.12 and 0.13.',
+        'रेखा पर 0.125 ढूँढो। दो बार ज़ूम करो: पहले 0.1 और 0.2 के बीच, फिर 0.12 और 0.13 के बीच।'),
+    kind: QKind.line,
+    line: const LineSpec(Fraction.zero, Fraction.one, 10, zoom: true, labels: NumForm.decimal),
+    lineTarget: _dec(125, 3),
+    readout: NumForm.decimal,
+    hints: [
+      tr('0.125 starts with 1 tenth: zoom between 0.1 and 0.2.', '0.125 में 1 दसवाँ है: 0.1 और 0.2 के बीच ज़ूम करो।'),
+      tr('Then 2 hundredths: zoom between 0.12 and 0.13 and go halfway.', 'फिर 2 सौवें: 0.12 और 0.13 के बीच ज़ूम करो और बीच तक जाओ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Which is smaller: 0.125 or 0.13?', 'कौन छोटा है: 0.125 या 0.13?'),
+    kind: QKind.choice,
+    options: ['0.125', '0.13', tr('They are equal', 'दोनों बराबर')],
+    answer: 0,
+    optionMc: const {1: 'MC4'},
+    hints: [
+      tr('Both have 1 tenth. Compare the hundredths: 2 or 3?', 'दोनों में 1 दसवाँ है। सौवें मिलाओ: 2 या 3?'),
+      tr('Write both with 3 digits: 0.125 and 0.130.', 'दोनों 3 अंकों में लिखो: 0.125 और 0.130।'),
+    ],
+    proof: LineVisual(_dec(12, 2), _dec(13, 2), 10, [(_dec(125, 3), '0.125'), (_dec(13, 2), '0.13')]),
+    explain: tr('0.125 = 125 thousandths, less than 0.130 = 130 thousandths. A longer decimal is not a bigger one.',
+        '0.125 = 125 हज़ारवें, जो 0.130 = 130 हज़ारवें से कम है। लंबा दशमलव बड़ा नहीं होता।'),
+  ),
+];
+
+/// D5: Aman says 0.45 m is longer than 0.5 m because 45 > 5.
+List<Question> exploreD5() => [
+  Question(
+    prompt: tr('Shade 0.5 on the grid.', 'ग्रिड पर 0.5 रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 50,
+    readout: NumForm.decimal,
+    hints: [
+      tr('0.5 is 5 tenths: 5 columns.', '0.5 = 5 दसवें: 5 स्तंभ।'),
+      tr('Each column is 10 squares.', 'हर स्तंभ 10 खाने।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Now shade 0.45.', 'अब 0.45 रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 45,
+    readout: NumForm.decimal,
+    hints: [
+      tr('4 columns and 5 more squares.', '4 स्तंभ और 5 खाने।'),
+      tr('That is 45 squares.', 'यह 45 खाने हैं।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Aman says 0.45 m is longer than 0.5 m. Is he right?', 'अमन कहता है 0.45 मी, 0.5 मी से लंबा है। क्या वह सही है?'),
+    kind: QKind.choice,
+    visual: const GridVisual([50, 45], labels: ['0.5', '0.45']),
+    options: [
+      tr('No: 0.5 is 50 squares, more than 45', 'नहीं: 0.5 = 50 खाने, 45 से ज़्यादा'),
+      tr('Yes: 45 is bigger than 5', 'हाँ: 45, 5 से बड़ा है'),
+      tr('They are equal', 'दोनों बराबर'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC4'},
+    hints: [
+      tr('Count the squares on each grid.', 'हर ग्रिड के खाने गिनो।'),
+      tr('0.5 = 0.50: write both with 2 places.', '0.5 = 0.50: दोनों 2 स्थानों में लिखो।'),
+    ],
+    explain: tr('0.50 > 0.45. Compare tenths first: 5 tenths beats 4 tenths.', '0.50 > 0.45। पहले दसवें मिलाओ: 5 दसवें, 4 दसवें से ज़्यादा।'),
+  ),
+];
+
+/// D6: 0.6 L + 0.5 L. A friend says 0.11 L.
+List<Question> exploreD6() => [
+  Question(
+    prompt: tr('Shade 0.6 for the first jug, then 0.5 more for the second. Use both grids if it does not fit.',
+        'पहले जग का 0.6 रंगो, फिर दूसरे का 0.5 और। न समाए तो दोनों ग्रिड लो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 110,
+    grids: 2,
+    readout: NumForm.decimal,
+    hints: [
+      tr('That is 6 columns and then 5 more: 11 columns.', 'यह 6 स्तंभ और फिर 5 और: 11 स्तंभ।'),
+      tr('Fill the first grid (10 columns), then 1 column on the second.', 'पहला ग्रिड भरो (10 स्तंभ), फिर दूसरे पर 1 स्तंभ।'),
+    ],
+    explain: tr('10 tenths filled a whole grid, and 1 tenth spilled over.', '10 दसवों से एक पूरा ग्रिड भरा, और 1 दसवाँ बाहर गया।'),
+  ),
+  Question(
+    prompt: tr('Your friend said 0.6 + 0.5 = 0.11 L. How much juice is there really?', 'दोस्त ने कहा 0.6 + 0.5 = 0.11 ली। असल में कितना जूस है?'),
+    kind: QKind.choice,
+    visual: const GridVisual([100, 10], labels: ['1', '0.1']),
+    options: ['1.1 L', '0.11 L', '11 L'],
+    answer: 0,
+    optionMc: const {1: 'MC6'},
+    hints: [
+      tr('One whole grid and one more column.', 'एक पूरा ग्रिड और एक स्तंभ।'),
+      tr('11 tenths = 1 whole and 1 tenth.', '11 दसवें = 1 पूरा और 1 दसवाँ।'),
+    ],
+    explain: tr('0.6 + 0.5 = 1.1 L, more than either jug. 0.11 L would be less than both!',
+        '0.6 + 0.5 = 1.1 ली, दोनों जग से ज़्यादा। 0.11 ली तो दोनों से कम होता!'),
+  ),
+];
+
+/// D7: one notebook is ₹3.60. 10 cost? A friend says ₹3.600.
+List<Question> exploreD7() => [
+  Question(
+    prompt: tr('A friend just added a zero: ₹3.60 became ₹3.600 for 10 notebooks. Does adding a zero after the point change the amount?',
+        'दोस्त ने बस एक शून्य लगा दिया: 10 कॉपियों के लिए ₹3.60 बना ₹3.600। क्या बिंदु के बाद शून्य लगाने से राशि बदलती है?'),
+    kind: QKind.choice,
+    visual: const PlaceVisual(['3.6', '3.60'], labels: ['3.6', '3.60']),
+    options: [
+      tr('No: zeros after the last digit change nothing', 'नहीं: आख़िरी अंक के बाद शून्य से कुछ नहीं बदलता'),
+      tr('Yes: it is 10 times more', 'हाँ: यह 10 गुना है'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC7'},
+    hints: [
+      tr('Look at each place: are the digits in the same places?', 'हर स्थान देखो: क्या अंक उन्हीं स्थानों पर हैं?'),
+      tr('Both rows have 3 ones and 6 tenths.', 'दोनों पंक्तियों में 3 इकाई और 6 दसवें।'),
+    ],
+    explain: tr('3.6 = 3.60 = 3.600. Adding a zero did not make it 10 times bigger.', '3.6 = 3.60 = 3.600। शून्य जोड़ने से यह 10 गुना नहीं हुआ।'),
+  ),
+  typed(
+    tr('Each digit slides one place left. 3.6 × 10 = ?', 'हर अंक एक स्थान बाएँ खिसकता है। 3.6 × 10 = ?'),
+    Fraction(36, 1),
+    forms: const {NumForm.whole, NumForm.decimal},
+    mc: {_dec(36, 1): 'MC7'},
+    visual: const PlaceVisual(['3.6']),
+    hints: [
+      tr('The 3 ones become 3 tens; the 6 tenths become 6 ones.', '3 इकाई 3 दहाई बनती हैं; 6 दसवें 6 इकाई।'),
+      tr('10 notebooks at ₹3.60 is more than ₹30.', '₹3.60 की 10 कॉपियाँ ₹30 से ज़्यादा हैं।'),
+    ],
+    proof: const PlaceVisual(['3.6', '36'], labels: ['3.6', '3.6 × 10']),
+    explain: tr('3.6 × 10 = 36, so 10 notebooks cost ₹36.', '3.6 × 10 = 36, तो 10 कॉपियाँ ₹36 की।'),
+  ),
+];
+
+/// D8: the scale says 2.76 kg. What do we tell Grandma?
+List<Question> exploreD8() => [
+  Question(
+    prompt: tr('This line is zoomed in between 2.7 and 2.8. Put 2.76 on it.', 'यह रेखा 2.7 और 2.8 के बीच ज़ूम की हुई है। इस पर 2.76 रखो।'),
+    kind: QKind.line,
+    line: LineSpec(_dec(27, 1), _dec(28, 1), 10, labels: NumForm.decimal),
+    lineTarget: _dec(276, 2),
+    readout: NumForm.decimal,
+    hints: [
+      tr('Each small step is 0.01.', 'हर छोटा कदम 0.01 है।'),
+      tr('Count 6 steps past 2.7.', '2.7 के बाद 6 कदम गिनो।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Is 2.76 nearer to 2.7 or to 2.8?', '2.76, 2.7 के पास है या 2.8 के?'),
+    kind: QKind.choice,
+    visual: LineVisual(_dec(27, 1), _dec(28, 1), 10, [(_dec(276, 2), '2.76')]),
+    options: ['2.8', '2.7'],
+    answer: 0,
+    hints: [
+      tr('2.75 is exactly halfway.', '2.75 ठीक बीच में है।'),
+      tr('2.76 is past halfway.', '2.76 बीच से आगे है।'),
+    ],
+    explain: tr('2.76 rounds to 2.8: 6 hundredths is past halfway, so it goes up.', '2.76 का पूर्णांकन 2.8: 6 सौवें बीच से आगे, तो ऊपर।'),
+  ),
+  Question(
+    prompt: tr('Grandma wants a whole number. About how many kg?', 'दादी को पूरी संख्या चाहिए। लगभग कितने किग्रा?'),
+    kind: QKind.choice,
+    visual: LineVisual(Fraction(2, 1), Fraction(3, 1), 10, [(_dec(276, 2), '2.76')]),
+    options: [tr('About 3 kg', 'लगभग 3 किग्रा'), tr('About 2 kg', 'लगभग 2 किग्रा')],
+    answer: 0,
+    hints: [
+      tr('Is 2.76 nearer to 2 or to 3?', '2.76, 2 के पास है या 3 के?'),
+      tr('7 tenths is past halfway (5 tenths).', '7 दसवें बीच (5 दसवें) से आगे है।'),
+    ],
+    explain: tr('2.76 kg is about 3 kg. Just dropping the decimals (2 kg) is not rounding.',
+        '2.76 किग्रा लगभग 3 किग्रा है। दशमलव हटा देना (2 किग्रा) पूर्णांकन नहीं है।'),
+  ),
+];

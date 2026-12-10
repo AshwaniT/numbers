@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../model/fraction.dart';
@@ -163,7 +165,14 @@ class LinePainter extends CustomPainter {
       ..strokeWidth = 3;
     canvas.drawLine(Offset(pad - 8, y), Offset(size.width - pad + 8, y), p);
     final step = (hi - lo) / Fraction(divisions);
-    final every = divisions > 12 ? 2 : 1;
+    // Label every tick only if the labels fit; else every 2nd or 5th.
+    var widest = 0.0;
+    for (var k = 0; k <= divisions; k++) {
+      final tp = TextPainter(text: TextSpan(text: label(lo + step.times(k)), style: const TextStyle(fontSize: 11)), textDirection: TextDirection.ltr)..layout();
+      widest = max(widest, tp.width);
+    }
+    final gap = (size.width - 2 * pad) / divisions;
+    final every = [1, 2, 5, 10].firstWhere((e) => gap * e >= widest + 6, orElse: () => divisions);
     for (var k = 0; k <= divisions; k++) {
       final v = lo + step.times(k);
       final x = xOf(v, size);

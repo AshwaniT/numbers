@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../curriculum/level.dart';
@@ -200,7 +202,10 @@ class _GridToolState extends State<GridTool> {
   Widget build(BuildContext context) {
     final p = SessionScope.of(context).progress;
     final colour = gridColours[p.gridTheme % gridColours.length].$2;
-    final size = widget.grids == 1 ? 240.0 : 160.0;
+    return LayoutBuilder(builder: (context, box) {
+    // Two grids side by side must fit a narrow phone: shrink to the width.
+    final fit = (box.maxWidth - 12.0 * widget.grids) / widget.grids;
+    final size = min(widget.grids == 1 ? 240.0 : 160.0, fit);
     return Column(
       children: [
         SegmentedButton<bool>(
@@ -248,6 +253,7 @@ class _GridToolState extends State<GridTool> {
         ),
       ],
     );
+    });
   }
 }
 

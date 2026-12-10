@@ -49,32 +49,32 @@ final List<Misconception> _all = [
     () => tr('Still thinks longer decimals are bigger',
         'अब भी सोचता है कि लंबा दशमलव बड़ा होता है'),
     () => tr(
-        'Shade both on the grid: 0.5 is 50 squares, 0.45 is only 45. More digits is not more!',
-        'दोनों को ग्रिड पर रंगो: 0.5 = 50 खाने, 0.45 = सिर्फ़ 45। ज़्यादा अंक का मतलब ज़्यादा नहीं!'),
+        'More digits is not more! Compare from the left: tenths first, then hundredths. Or give both the same number of digits (0.5 = 0.50) and then compare.',
+        'ज़्यादा अंक का मतलब ज़्यादा नहीं! बाएँ से मिलाओ: पहले दसवें, फिर सौवें। या दोनों को उतने ही अंक दो (0.5 = 0.50), फिर मिलाओ।'),
   ),
   Misconception(
     'MC5',
     () => tr('Reads the point as splitting two whole numbers (3.12 = "3 and 12")',
         'दशमलव बिंदु को दो पूरी संख्याओं का बँटवारा समझता है (3.12 = "3 और 12")'),
     () => tr(
-        'Zoom in: 3.12 is just a little past 3, nowhere near 12.',
-        'ज़ूम करो: 3.12 तो 3 से बस थोड़ा आगे है, 12 के पास बिल्कुल नहीं।'),
+        'The digits after the point are parts of one more whole, not a second number. Zoom in: it sits just past the whole number before the point.',
+        'बिंदु के बाद के अंक एक और पूरे के भाग हैं, दूसरी संख्या नहीं। ज़ूम करो: यह बिंदु से पहले वाली पूरी संख्या से बस थोड़ा आगे है।'),
   ),
   Misconception(
     'MC6',
     () => tr('Does not regroup past the point (0.6 + 0.5 = 0.11)',
         'दशमलव के बाद हासिल नहीं लेता (0.6 + 0.5 = 0.11)'),
     () => tr(
-        '6 tenths and 5 tenths make 11 tenths. 10 tenths bundle into 1 whole, so it is 1.1.',
-        '6 दसवें और 5 दसवें = 11 दसवें। 10 दसवें मिलकर 1 पूरा बनते हैं, तो उत्तर 1.1 है।'),
+        'Add the tenths, then bundle: 10 tenths make 1 whole, just like 10 ones make a ten. Carry it over the point.',
+        'दसवें जोड़ो, फिर गड्डी बनाओ: 10 दसवें = 1 पूरा, जैसे 10 इकाई = 1 दहाई। हासिल बिंदु के पार ले जाओ।'),
   ),
   Misconception(
     'MC7',
     () => tr('Thinks ×10 means "add a zero" (3.6 × 10 = 3.60)',
         'सोचता है ×10 मतलब "एक शून्य लगा दो" (3.6 × 10 = 3.60)'),
     () => tr(
-        '3.60 is still 3.6 — nothing changed! ×10 moves every digit one place to the left.',
-        '3.60 तो अब भी 3.6 ही है — कुछ नहीं बदला! ×10 हर अंक को एक स्थान बाईं ओर खिसकाता है।'),
+        'A zero after the point changes nothing (3.6 = 3.60). ×10 moves every digit one place left; ÷10 moves it one place right.',
+        'बिंदु के बाद शून्य लगाने से कुछ नहीं बदलता (3.6 = 3.60)। ×10 हर अंक को एक स्थान बाएँ खिसकाता है; ÷10 एक स्थान दाएँ।'),
   ),
   Misconception(
     'MC8',

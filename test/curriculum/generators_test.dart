@@ -176,6 +176,7 @@ void main() {
       }
       appLanguage = AppLanguage.en;
       expect([for (var n = 1; n <= 10; n++) 'F$n'].every((id) => stories[id]!.explore != null), isTrue);
+      expect([for (var n = 1; n <= 8; n++) 'D$n'].every((id) => stories[id]!.explore != null), isTrue);
     });
 
     test('F6-F9 explores match their problems', () {
@@ -212,6 +213,41 @@ void main() {
       expect(f10[0].counters, 40);
       expect(f10[0].counterTarget, 10);
       expect(f10[1].optionMc, {1: 'MC11'});
+    });
+
+    test('Decimals explores match their problems', () {
+      Fraction d(int n, int p) => Fraction.decimal(n, p);
+      final d1 = stories['D1']!.explore!();
+      expect(d1[0].barTargets, [d(7, 1)]);
+      expect(d1[1].options[d1[1].answer], '0.7 cm');
+      final d2 = stories['D2']!.explore!();
+      expect(d2[0].lineTarget, d(312, 2));
+      expect(d2[0].line!.zoom, isTrue);
+      expect(d2[1].optionMc, {1: 'MC5'});
+      final d3 = stories['D3']!.explore!();
+      expect(d3[0].gridTarget, 45);
+      expect(d3[1].options[d3[1].answer], '0.45');
+      expect(d3[2].options[d3[2].answer], '0.07');
+      final d4 = stories['D4']!.explore!();
+      expect(d4[0].lineTarget, d(125, 3));
+      expect(d4[1].options[d4[1].answer], '0.125');
+      expect(d(125, 3) < d(13, 2), isTrue);
+      final d5 = stories['D5']!.explore!();
+      expect([d5[0].gridTarget, d5[1].gridTarget], [50, 45]);
+      expect(d5[2].optionMc, {1: 'MC4'});
+      final d6 = stories['D6']!.explore!();
+      expect(d6[0].gridTarget, 110);
+      expect(d6[0].grids, 2);
+      expect(d6[1].options[d6[1].answer], '1.1 L');
+      expect(d(6, 1) + d(5, 1), d(11, 1));
+      expect(d6[1].optionMc, {1: 'MC6'});
+      final d7 = stories['D7']!.explore!();
+      expect(d7[0].optionMc, {1: 'MC7'});
+      expect(d7[1].value, Fraction(36, 1));
+      expect(d7[1].typedMc[d(36, 1)], 'MC7');
+      final d8 = stories['D8']!.explore!();
+      expect(d8[0].lineTarget, d(276, 2));
+      expect(d8[1].options[d8[1].answer], '2.8');
     });
 
     test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {
