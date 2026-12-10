@@ -336,20 +336,40 @@ class _QuestionViewState extends State<QuestionView> {
     alignment: WrapAlignment.center,
     children: [
       for (var i = 0; i < q.options.length; i++)
-        ChoiceChip(
-          key: ValueKey('opt$i'),
-          label: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-            child: Text(q.options[i], style: const TextStyle(fontSize: 18)),
-          ),
-          selected: _choice == i,
-          onSelected: _done ? null : (_) => setState(() {
-            _choice = i;
-            _fb = _Fb.none;
-          }),
-        ),
+        _option(i, q.options[i]),
     ],
   );
+
+  /// One answer option. A card that grows to fit long text (a chip
+  /// keeps one line) and keeps its size when picked, so nothing below it
+  /// moves.
+  Widget _option(int i, String text) {
+    final cs = Theme.of(context).colorScheme;
+    final on = _choice == i;
+    return Material(
+      key: ValueKey('opt$i'),
+      color: on ? cs.secondaryContainer : cs.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: on ? cs.primary : cs.outlineVariant, width: on ? 2 : 1),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: _done ? null : () => setState(() {
+          _choice = i;
+          _fb = _Fb.none;
+        }),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, color: _done && !on ? cs.onSurface.withValues(alpha: 0.5) : cs.onSurface),
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget _keypad(Question q) {
     final keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '/'];

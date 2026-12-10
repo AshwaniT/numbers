@@ -152,6 +152,7 @@ final Map<String, LevelStory> stories = {
         'जब सारे टुकड़े बराबर हों, तभी कह सकते हैं "हर एक को एक चौथाई"।'),
     () => tr('A fraction needs equal pieces. 4 equal pieces are quarters; 4 unequal pieces are not.',
         'भिन्न के लिए बराबर टुकड़े चाहिए। 4 बराबर टुकड़े चौथाई हैं; 4 असमान टुकड़े नहीं।'),
+    explore: exploreF1,
   ),
   'F2': LevelStory(
     () => tr('Riya and Aman each get the same size chocolate bar. Riya says "I ate 3 pieces." Aman says "I ate 3 pieces too!" Did they eat the same amount?',
@@ -200,12 +201,14 @@ final Map<String, LevelStory> stories = {
         'टुकड़ों से ठीक एक पट्टी भर गई। अलग आकार भी मिलकर 1 पूरा बनाते हैं।'),
     () => tr('All the pieces of a whole add up to 1. 1/2 + 1/4 + 1/4 = 1. If they add to more, they spill into a second whole.',
         'पूरे के सारे टुकड़े मिलकर 1 होते हैं। 1/2 + 1/4 + 1/4 = 1। ज़्यादा हों तो दूसरे पूरे में चले जाते हैं।'),
+    explore: exploreF3,
   ),
   'F4': LevelStory(
     () => tr('3 of 8 slices of cake are eaten. How much is left for the guests?',
         'केक के 8 में से 3 टुकड़े खा लिए। मेहमानों के लिए कितना बचा?'),
     () => tr('The shaded part and the empty part together make the whole bar.', 'रंगा भाग और खाली भाग मिलकर पूरी पट्टी हैं।'),
     () => tr('What is left = 1 − what is gone. 1 = 8/8, so 8/8 − 3/8 = 5/8.', 'बचा = 1 − गया। 1 = 8/8, तो 8/8 − 3/8 = 5/8।'),
+    explore: exploreF4,
   ),
   'F5': LevelStory(
     () => tr('A recipe needs 5 quarter-cups of flour. Is that more or less than one cup?',
@@ -214,6 +217,7 @@ final Map<String, LevelStory> stories = {
         'बिंदु रेखा पर 1 से आगे गया। भिन्न एक पूरे से बड़े हो सकते हैं।'),
     () => tr('When the top is bigger than the bottom, it is more than 1: 5/4 = 1 1/4 (one whole and one quarter).',
         'जब ऊपर की संख्या नीचे से बड़ी हो, तो यह 1 से ज़्यादा है: 5/4 = 1 1/4 (एक पूरा और एक चौथाई)।'),
+    explore: exploreF5,
   ),
   'F6': LevelStory(
     () => tr('Would you rather have 1/3 of a pizza or 1/8? Aman says 1/8 because 8 is bigger!',
@@ -257,6 +261,7 @@ final Map<String, LevelStory> stories = {
         '40 को 4 बराबर समूहों में बाँटने से पता चला कि 1/4 का मतलब एक समूह है।'),
     () => tr('To find 3/4 of 40: split into 4 equal groups (40 ÷ 4 = 10), then take 3 groups (3 × 10 = 30).',
         '40 का 3/4 निकालने के लिए: 4 बराबर समूह (40 ÷ 4 = 10), फिर 3 समूह लो (3 × 10 = 30)।'),
+    explore: exploreF10,
   ),
   'D1': LevelStory(
     () => tr('A ruler shows a pencil is 7 small marks past the 0, and 10 marks make 1 cm. How long is it?',

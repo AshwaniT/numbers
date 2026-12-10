@@ -175,7 +175,7 @@ void main() {
         }
       }
       appLanguage = AppLanguage.en;
-      expect(['F2', 'F6', 'F7', 'F8', 'F9'].every((id) => stories[id]!.explore != null), isTrue);
+      expect([for (var n = 1; n <= 10; n++) 'F$n'].every((id) => stories[id]!.explore != null), isTrue);
     });
 
     test('F6-F9 explores match their problems', () {
@@ -192,6 +192,26 @@ void main() {
       expect(Fraction(2, 7) < Fraction(1, 3), isTrue);
       expect(f9.last.value, Fraction(7, 12));
       expect(f9.last.typedMc[Fraction(2, 7)], 'MC2');
+    });
+
+    test('F1, F3-F5 and F10 explores match their problems', () {
+      final f1 = stories['F1']!.explore!();
+      expect((f1[0].visual as BarsVisual).unequal, {0});
+      expect(f1[0].optionMc, {1: 'MC12'});
+      expect(f1[1].barTargets, [Fraction(1, 4)]);
+      final f3 = stories['F3']!.explore!();
+      expect(f3[0].barTargets, [Fraction(3, 4)]);
+      expect(Fraction(1, 2) + Fraction(1, 4) + f3[1].value!, Fraction.one);
+      final f4 = stories['F4']!.explore!();
+      expect(f4[0].barCuts, [8]);
+      expect(f4[1].value, Fraction(5, 8));
+      final f5 = stories['F5']!.explore!();
+      expect(f5[0].lineTarget, Fraction(5, 4));
+      expect(f5[1].optionMc.values.toSet(), {'MC3'});
+      final f10 = stories['F10']!.explore!();
+      expect(f10[0].counters, 40);
+      expect(f10[0].counterTarget, 10);
+      expect(f10[1].optionMc, {1: 'MC11'});
     });
 
     test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {

@@ -145,3 +145,154 @@ List<Question> exploreF9() => [
     explain: '1/3 + 1/4 = 4/12 + 3/12 = 7/12',
   ),
 ];
+
+/// F1: four friends share a bar, but Riya's cut has one huge piece.
+List<Question> exploreF1() => [
+  Question(
+    prompt: tr('This is Riya\'s cut. It has 4 pieces. Does each friend get one quarter?',
+        'यह रिया का काटा हुआ है। इसमें 4 टुकड़े हैं। क्या हर दोस्त को एक चौथाई मिलता है?'),
+    kind: QKind.choice,
+    visual: BarsVisual(const [(Fraction.zero, 4)], unequal: const {0}),
+    options: [
+      tr('No: the pieces are not the same size', 'नहीं: टुकड़े एक जितने नहीं हैं'),
+      tr('Yes: there are 4 pieces', 'हाँ: 4 टुकड़े हैं'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC12'},
+    hints: [
+      tr('Look at the size of each piece, not how many there are.', 'टुकड़ों की गिनती नहीं, हर टुकड़े का आकार देखो।'),
+      tr('The friend with the big piece gets more.', 'बड़े टुकड़े वाले दोस्त को ज़्यादा मिलता है।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Now you cut it fairly. Cut the bar into 4 equal pieces and shade one friend\'s share.',
+        'अब तुम ठीक से काटो। पट्टी को 4 बराबर टुकड़ों में काटो और एक दोस्त का हिस्सा रंगो।'),
+    kind: QKind.shadeBar,
+    barCuts: const [0],
+    barTargets: [Fraction(1, 4)],
+    hints: [
+      tr('Press + until the bar has 4 pieces.', '+ दबाओ जब तक पट्टी में 4 टुकड़े न हों।'),
+      tr('Tap one piece.', 'एक टुकड़ा दबाओ।'),
+    ],
+    explain: tr('4 equal pieces: now each one really is a quarter, 1/4.', '4 बराबर टुकड़े: अब हर एक सच में चौथाई, 1/4, है।'),
+  ),
+];
+
+/// F3: half and a quarter of a pizza are gone. How much more makes 1?
+List<Question> exploreF3() => [
+  Question(
+    prompt: tr('Cut the pizza bar into quarters. Shade the half and the quarter that are gone.',
+        'पिज़्ज़ा की पट्टी चौथाई में काटो। जो आधा और एक चौथाई चले गए, उन्हें रंगो।'),
+    kind: QKind.shadeBar,
+    barCuts: const [0],
+    barTargets: [Fraction(3, 4)],
+    hints: [
+      tr('Cut the bar into 4. A half is 2 of those quarters.', 'पट्टी 4 में काटो। आधा उन चौथाई के 2 टुकड़े है।'),
+      tr('2 quarters for the half, 1 more for the quarter: shade 3.', 'आधे के 2 चौथाई, चौथाई का 1 और: 3 रंगो।'),
+    ],
+    explain: tr('The half is 2 quarters. With 1 more quarter, 3 quarters are gone.', 'आधा = 2 चौथाई। 1 चौथाई और, तो 3 चौथाई गए।'),
+  ),
+  typed(
+    tr('How much more makes the whole pizza? 1/2 + 1/4 + ? = 1', 'पूरा पिज़्ज़ा बनने के लिए और कितना? 1/2 + 1/4 + ? = 1'),
+    Fraction(1, 4),
+    forms: const {NumForm.fraction},
+    visual: BarsVisual([(Fraction(3, 4), 4)]),
+    hints: [
+      tr('How many quarters are still empty?', 'कितने चौथाई अभी खाली हैं?'),
+      tr('1 empty quarter: 1/4.', '1 खाली चौथाई: 1/4।'),
+    ],
+    explain: tr('1/2 + 1/4 + 1/4 = 1: all the pieces make one whole.', '1/2 + 1/4 + 1/4 = 1: सारे टुकड़े मिलकर एक पूरा।'),
+  ),
+];
+
+/// F4: 3 of 8 slices of cake are eaten. How much is left?
+List<Question> exploreF4() => [
+  Question(
+    prompt: tr('The cake is cut into 8 slices and 3 are eaten. Shade the slices left for the guests.',
+        'केक 8 टुकड़ों में कटा है और 3 खा लिए। मेहमानों के लिए बचे टुकड़े रंगो।'),
+    kind: QKind.shadeBar,
+    barCuts: const [8],
+    barTargets: [Fraction(5, 8)],
+    hints: [
+      tr('8 slices, 3 gone. How many are still there?', '8 टुकड़े, 3 गए। कितने बचे?'),
+      tr('Shade 5 slices.', '5 टुकड़े रंगो।'),
+    ],
+  ),
+  typed(
+    tr('The whole cake is 8/8 and 3/8 is eaten. Take it away: 8/8 − 3/8 = ?', 'पूरा केक 8/8 है और 3/8 खा लिया। घटाओ: 8/8 − 3/8 = ?'),
+    Fraction(5, 8),
+    forms: const {NumForm.fraction},
+    visual: BarsVisual([(Fraction(5, 8), 8)]),
+    hints: [
+      tr('Take 3 eighths away from 8 eighths.', '8 आठवें में से 3 आठवें हटाओ।'),
+      tr('The slices are still eighths, so the denominator stays 8.', 'टुकड़े अब भी आठवें हैं, तो हर 8 ही रहता है।'),
+    ],
+    explain: tr('8/8 − 3/8 = 5/8: what is left = 1 − what is gone.', '8/8 − 3/8 = 5/8: बचा = 1 − गया।'),
+  ),
+];
+
+/// F5: a recipe needs 5 quarter-cups of flour. More or less than 1 cup?
+List<Question> exploreF5() => [
+  Question(
+    prompt: tr('Each small step on the line is a quarter-cup. Hop 5 steps from 0 and tap where you land.',
+        'रेखा पर हर छोटा कदम एक चौथाई कप है। 0 से 5 कदम कूदो और जहाँ पहुँचो वहाँ दबाओ।'),
+    kind: QKind.line,
+    line: LineSpec(Fraction.zero, Fraction(2, 1), 8),
+    lineTarget: Fraction(5, 4),
+    hints: [
+      tr('Each whole cup is cut into 4 quarters.', 'हर पूरा कप 4 चौथाई में कटा है।'),
+      tr('Count 5 quarter steps from 0.', '0 से 5 चौथाई कदम गिनो।'),
+    ],
+  ),
+  Question(
+    prompt: tr('So is 5 quarter-cups more or less than one cup?', 'तो 5 चौथाई कप एक कप से ज़्यादा है या कम?'),
+    kind: QKind.choice,
+    visual: BarsVisual([(Fraction(5, 4), 4)]),
+    options: [
+      tr('More: 1 cup and 1/4 more', 'ज़्यादा: 1 कप और 1/4 और'),
+      tr('Less: quarters are small', 'कम: चौथाई छोटे होते हैं'),
+      tr('Exactly 1 cup', 'ठीक 1 कप'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC3', 2: 'MC3'},
+    hints: [
+      tr('4 quarters fill one cup.', '4 चौथाई से एक कप भरता है।'),
+      tr('The 5th quarter spills into a second cup.', '5वाँ चौथाई दूसरे कप में जाता है।'),
+    ],
+    explain: tr('5/4 = 1 1/4: the numerator is bigger than the denominator, so it is more than 1.',
+        '5/4 = 1 1/4: अंश हर से बड़ा है, तो यह 1 से ज़्यादा है।'),
+  ),
+];
+
+/// F10: 40 marbles, and you get 1/4. Is that 1/4 of a marble?
+List<Question> exploreF10() => [
+  Question(
+    prompt: tr('Share the 40 marbles into 4 equal groups, and take 1 group for you.',
+        '40 कंचों को 4 बराबर समूहों में बाँटो, और अपने लिए 1 समूह लो।'),
+    kind: QKind.counters,
+    counters: 40,
+    counterTarget: 10,
+    hints: [
+      tr('Make 4 equal groups.', '4 बराबर समूह बनाओ।'),
+      tr('Each group has 40 ÷ 4 marbles. Take one.', 'हर समूह में 40 ÷ 4 कंचे हैं। एक लो।'),
+    ],
+  ),
+  Question(
+    prompt: tr('So what is 1/4 of 40 marbles?', 'तो 40 कंचों का 1/4 क्या है?'),
+    kind: QKind.choice,
+    visual: const CountersVisual(40, groups: 4, taken: 1),
+    options: [
+      tr('10 marbles', '10 कंचे'),
+      tr('1/4 of a marble', 'एक कंचे का 1/4'),
+      tr('4 marbles', '4 कंचे'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC11'},
+    hints: [
+      tr('1/4 means one of 4 equal groups.', '1/4 मतलब 4 बराबर समूहों में से एक।'),
+      tr('Count the marbles in your group.', 'अपने समूह के कंचे गिनो।'),
+    ],
+    explain: tr('1/4 of 40 is one group of 4 equal groups: 40 ÷ 4 = 10 marbles.',
+        '40 का 1/4 = 4 बराबर समूहों में से एक: 40 ÷ 4 = 10 कंचे।'),
+  ),
+];

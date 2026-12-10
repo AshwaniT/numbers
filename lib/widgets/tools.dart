@@ -123,7 +123,7 @@ class _BarToolState extends State<BarTool> {
             onPressed: b.cuts > 1 ? () => _setCuts(b, b.cuts - 1) : null,
             icon: const Icon(Icons.remove),
           ),
-        Text(tr('${b.cuts} pieces', '${b.cuts} टुकड़े'), style: const TextStyle(fontWeight: FontWeight.w600)),
+        Text(b.cuts == 1 ? tr('1 piece', '1 टुकड़ा') : tr('${b.cuts} pieces', '${b.cuts} टुकड़े'), style: const TextStyle(fontWeight: FontWeight.w600)),
         if (canCut)
           IconButton.filledTonal(
             key: ValueKey('more$i'),
@@ -464,7 +464,7 @@ class _CountersToolState extends State<CountersTool> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(
-                widget.arrange ? tr('$_groups rows', '$_groups पंक्तियाँ') : tr('$_groups groups', '$_groups समूह'),
+                widget.arrange ? (_groups == 1 ? tr('1 row', '1 पंक्ति') : tr('$_groups rows', '$_groups पंक्तियाँ')) : (_groups == 1 ? tr('1 group', '1 समूह') : tr('$_groups groups', '$_groups समूह')),
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
             ),
