@@ -177,9 +177,12 @@ definitions it is not "collected".
 
 ## Signing
 
-The upload key is kept outside the project, in `C:\Users\astiw\numbers_keys\`
-(`numbers_upload.jks`). `android/key.properties` (git-ignored) points at it.
-Back that folder up somewhere safe.
+Numbers reuses the **Spike Abacus upload key**:
+`C:\Users\astiw\spike_abacus_keys\spike_abacus_release.jks` (alias
+`spike_abacus`). `android/key.properties` (git-ignored) is a copy of
+`spike_abacus_keys/key.properties`. Google allows one upload key for
+several apps; if it ever leaks, request an upload key reset for **both**
+apps in Play Console. Keep `spike_abacus_keys` backed up.
 
 On the first upload, keep **Play App Signing** on (the default). Google then
 signs the app that users download, and our key becomes the **upload key**.
@@ -193,6 +196,11 @@ flutter build appbundle --release --target-platform android-arm,android-arm64 --
 
 Then copy `build/app/outputs/bundle/release/app-release.aab` to
 `release/Numbers-<version>-play.aab`.
+
+Flutter then prints "failed to strip debug symbols" and exits with code 1.
+That is expected: `debugSymbolLevel = "NONE"` leaves the symbols file out
+on purpose, and the native libraries are already stripped. The bundle is
+fine to upload (Spike Abacus builds the same way).
 
 ## Each new version
 
