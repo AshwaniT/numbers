@@ -2,7 +2,10 @@
     <application
         android:label="Numbers"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
+        <!-- allowBackup=false: progress is never copied to a Google Drive
+             backup; it stays on this phone (see PRIVACY.md). -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -40,6 +43,11 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Read-aloud: lets flutter_tts find the phone's text-to-speech
+             engine on Android 11+. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
     </queries>
 </manifest>

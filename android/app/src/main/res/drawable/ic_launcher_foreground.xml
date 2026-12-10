@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Numbers icon: a whole cut into quarters with three shaded
+     (3/4 = 0.75 = 75%). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Whole: a cream disc. -->
+    <path android:fillColor="#FFF3E0" android:pathData="M54,32 a22,22 0 1 1 0,44 a22,22 0 1 1 0,-44 z"/>
+    <!-- Three quarters shaded, from 12 o'clock clockwise to 9 o'clock. -->
+    <path android:fillColor="#FFB300" android:pathData="M54,54 L54,32 A22,22 0 1 1 32,54 Z"/>
+    <!-- Cut lines into quarters. -->
+    <path android:strokeColor="#5D4037" android:strokeWidth="2" android:pathData="M54,32 L54,76 M32,54 L76,54"/>
+    <path android:strokeColor="#5D4037" android:strokeWidth="2.5" android:fillColor="#00000000" android:pathData="M54,32 a22,22 0 1 1 0,44 a22,22 0 1 1 0,-44 z"/>
+</vector>
