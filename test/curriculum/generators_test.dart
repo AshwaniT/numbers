@@ -1,0 +1,153 @@
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:numbers/curriculum/chapters.dart';
+import 'package:numbers/curriculum/generators.dart';
+import 'package:numbers/curriculum/level.dart';
+import 'package:numbers/curriculum/misconceptions.dart';
+import 'package:numbers/curriculum/units.dart';
+import 'package:numbers/l10n/lang.dart';
+import 'package:numbers/model/fraction.dart';
+
+/// Checks one question is well formed and its right answer really is right.
+void checkQuestion(Question q, String where) {
+  expect(q.prompt, isNotEmpty, reason: where);
+  switch (q.kind) {
+    case QKind.choice:
+      expect(q.options.length, greaterThanOrEqualTo(2), reason: where);
+      expect(q.options.toSet().length, q.options.length, reason: '$where duplicate options ${q.options}');
+      expect(q.answer, inInclusiveRange(0, q.options.length - 1), reason: where);
+      expect(q.optionMc.containsKey(q.answer), isFalse, reason: '$where right answer tagged as a mistake');
+    case QKind.type:
+      expect(q.value, isNotNull, reason: where);
+      expect(q.typedMc.containsKey(q.value), isFalse, reason: '$where predicted mistake equals the answer');
+    case QKind.shadeBar:
+      expect(q.barTargets.length, q.barCuts.length, reason: where);
+      for (var i = 0; i < q.barCuts.length; i++) {
+        final t = q.barTargets[i];
+        expect(t <= Fraction.one && t > Fraction.zero, isTrue, reason: where);
+        if (q.barCuts[i] > 0) {
+          expect((t * Fraction(q.barCuts[i])).isWhole, isTrue, reason: '$where target fits the cuts');
+        }
+      }
+    case QKind.recut:
+      expect(q.barStart.length, q.barCuts.length, reason: where);
+    case QKind.shadeGrid:
+      expect(q.gridTarget, inInclusiveRange(1, 100 * q.grids), reason: where);
+    case QKind.line:
+      final l = q.line!, t = q.lineTarget!;
+      expect(t >= l.lo && t <= l.hi, isTrue, reason: '$where target on the line');
+      if (!l.zoom) {
+        final steps = (t - l.lo) / ((l.hi - l.lo) / Fraction(l.divisions));
+        expect(steps.isWhole, isTrue, reason: '$where target sits on a tick');
+      }
+    case QKind.stone:
+      expect(q.stoneTarget, lessThanOrEqualTo(q.stoneMax), reason: where);
+      for (final f in q.frogs) {
+        expect(q.stoneTarget % f, 0, reason: where);
+      }
+    case QKind.counters:
+      expect(q.counterTarget, inInclusiveRange(1, q.counters), reason: where);
+    case QKind.arrange:
+      expect(q.counters % q.counterTarget, 0, reason: where);
+    case QKind.money:
+      expect(fewestPieces(q.moneyTarget), greaterThan(0), reason: where);
+  }
+  for (final id in q.invites) {
+    expect(misconceptions.containsKey(id), isTrue, reason: '$where unknown $id');
+  }
+  if (q.fix != null) checkQuestion(q.fix!, '$where fix');
+}
+
+void main() {
+  for (final lang in AppLanguage.values) {
+    test('every level makes valid questions (${lang.name})', () {
+      appLanguage = lang;
+      for (final u in units) {
+        for (final l in u.levels) {
+          for (var seed = 0; seed < 40; seed++) {
+            final r = Random(seed);
+            for (var i = 0; i < 8; i++) {
+              checkQuestion(l.gen(r, i), '${l.id} seed $seed i $i');
+            }
+          }
+        }
+      }
+    });
+  }
+
+  test('37 levels, each with a problem-first story', () {
+    final all = [for (final u in units) ...u.levels];
+    expect(all.length, 37);
+    expect(all.map((l) => l.id).toSet().length, 37);
+    for (final l in all) {
+      expect(stories[l.id], isNotNull, reason: l.id);
+    }
+  });
+
+  test('every unit has a chapter with explore steps and a guide', () {
+    for (final u in units) {
+      final c = chapters[u.id]!;
+      final pz = c.puzzle;
+      expect(pz.answer, lessThan(pz.options().length));
+      expect(pz.reason, lessThan(pz.reasons().length));
+      expect(pz.reasonMc.containsKey(pz.reason), isFalse);
+      for (final q in c.explore()) {
+        checkQuestion(q, 'explore ${u.id}');
+      }
+      expect(c.guide.how(), isNotEmpty);
+    }
+  });
+
+  group('misconceptions are predicted', () {
+    setUp(() => appLanguage = AppLanguage.en);
+
+    test('MC2: 1/3 + 1/4 = 2/7', () {
+      for (var s = 0; s < 30; s++) {
+        final q = genF9(Random(s), 0);
+        final wrong = q.typedMc.entries.single;
+        expect(wrong.value, 'MC2');
+        expect(wrong.key < q.value!, isTrue, reason: 'the wrong sum is smaller than the real one');
+      }
+    });
+
+    test('MC6: 0.6 + 0.5 = 0.11', () {
+      var seen = false;
+      for (var s = 0; s < 40; s++) {
+        final q = genD6(Random(s), 0);
+        if (q.typedMc.isEmpty) continue;
+        seen = true;
+        expect(q.typedMc.values.single, 'MC6');
+        expect(q.value! >= Fraction.one, isTrue);
+      }
+      expect(seen, isTrue);
+    });
+
+    test('MC7: 3.6 × 10 = 3.60', () {
+      final q = genD7(Random(1), 0);
+      final typed = Fraction.parse('${q.typedMc.keys.single.decimal()}0')!.$1;
+      expect(q.typedMc[typed], 'MC7');
+    });
+
+    test('MC1 and MC4 are on choice options', () {
+      for (var s = 0; s < 20; s++) {
+        expect(genF6(Random(s), 0).optionMc.values, contains('MC1'));
+        expect(genD5(Random(s), 0).optionMc.values, contains('MC4'));
+      }
+    });
+
+    test('MC11: 1/4 of 40 = 1/4', () {
+      for (var s = 0; s < 20; s++) {
+        final q = genF10(Random(s), 1);
+        expect(q.typedMc.values, contains('MC11'));
+      }
+    });
+
+    test('spot the mistake asks for the fix', () {
+      final q = genF9(Random(3), 1);
+      expect(q.visual, isA<FriendVisual>());
+      expect(q.fix, isNotNull);
+      expect(q.optionMc[0], 'MC2');
+    });
+  });
+}

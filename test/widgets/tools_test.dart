@@ -1,0 +1,130 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:numbers/app.dart';
+import 'package:numbers/curriculum/level.dart';
+import 'package:numbers/l10n/lang.dart';
+import 'package:numbers/model/fraction.dart';
+import 'package:numbers/state/session.dart';
+import 'package:numbers/widgets/question_view.dart';
+import 'package:numbers/widgets/tools.dart';
+
+/// Wraps [child] with a session so tools can read their theme.
+Widget host(Widget child, {Session? session}) => SessionScope(
+  session: session ?? Session(),
+  child: MaterialApp(home: Scaffold(body: SingleChildScrollView(child: child))),
+);
+
+void main() {
+  setUp(() => appLanguage = AppLanguage.en);
+
+  testWidgets('bar: cut into 4, shade 1, reads 1/4', (t) async {
+    List<BarState> bars = const [];
+    await t.pumpWidget(host(BarTool(cuts: const [0], onChanged: (b) => bars = b)));
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byKey(const ValueKey('more0')));
+      await t.pump();
+    }
+    await t.tapAt(t.getTopLeft(find.byKey(const ValueKey('bar0'))) + const Offset(10, 20));
+    await t.pump();
+    expect(bars.single.value, Fraction(1, 4));
+  });
+
+  testWidgets('bar: splitting keeps the amount', (t) async {
+    List<BarState> bars = const [];
+    await t.pumpWidget(host(BarTool(
+      cuts: const [3],
+      start: [Fraction(1, 3)],
+      canSplit: true,
+      lockShade: true,
+      onChanged: (b) => bars = b,
+    )));
+    await t.tap(find.byKey(const ValueKey('split0-2')));
+    await t.pump();
+    expect(bars.single.cuts, 6);
+    expect(bars.single.value, Fraction(1, 3));
+  });
+
+  testWidgets('grid: one column is 10 squares', (t) async {
+    var n = 0;
+    await t.pumpWidget(host(GridTool(onChanged: (c) => n = c)));
+    await t.tap(find.text('10 at a time'));
+    await t.pump();
+    await t.tapAt(t.getTopLeft(find.byKey(const ValueKey('grid0'))) + const Offset(5, 5));
+    await t.pump();
+    expect(n, 10);
+  });
+
+  testWidgets('line: tap a tick to place a point', (t) async {
+    Fraction? p;
+    await t.pumpWidget(host(LineTool(
+      spec: const LineSpec(Fraction.zero, Fraction.one, 10, labels: NumForm.decimal),
+      onChanged: (v) => p = v,
+    )));
+    final box = t.getRect(find.byKey(const ValueKey('line')));
+    final w = box.width - 44;
+    await t.tapAt(Offset(box.left + 22 + w * 0.7, box.top + 40));
+    await t.pump();
+    expect(p, Fraction(7, 10));
+  });
+
+  testWidgets('stones: a frog jumps and a stone is picked', (t) async {
+    int? s;
+    await t.pumpWidget(host(StonesTool(max: 12, frogs: const [3], onChanged: (v) => s = v)));
+    await t.tap(find.byKey(const ValueKey('frog0')));
+    await t.pump();
+    expect(find.text('🐸'), findsWidgets);
+    await t.tap(find.byKey(const ValueKey('stone6')));
+    expect(s, 6);
+  });
+
+  testWidgets('counters: 4 groups of 40, take one = 10', (t) async {
+    (int, int, bool) v = (1, 0, true);
+    await t.pumpWidget(host(CountersTool(total: 40, onChanged: (x) => v = x)));
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byKey(const ValueKey('groupsMore')));
+      await t.pump();
+    }
+    await t.tap(find.byKey(const ValueKey('group0')));
+    await t.pump();
+    expect(v, (4, 10, true));
+  });
+
+  testWidgets('money tray adds notes', (t) async {
+    List<int> m = const [];
+    await t.pumpWidget(host(MoneyTool(onChanged: (x) => m = List.of(x))));
+    await t.tap(find.byKey(const ValueKey('add20000')));
+    await t.tap(find.byKey(const ValueKey('add5000')));
+    await t.pump();
+    expect(m.fold(0, (a, b) => a + b), 25000);
+  });
+
+  testWidgets('a misconception answer shows its feedback, not just "wrong"', (t) async {
+    QResult? got;
+    final q = Question(
+      prompt: '1/3 + 1/4 = ?',
+      kind: QKind.type,
+      value: Fraction(7, 12),
+      forms: const {NumForm.fraction},
+      typedMc: {Fraction(2, 7): 'MC2'},
+    );
+    await t.pumpWidget(host(QuestionView(q: q, mode: QMode.challenge, onAnswered: (r) => got = r, onNext: () {})));
+    for (final k in ['2', '/', '7']) {
+      await t.tap(find.byKey(ValueKey('key$k')));
+    }
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('check')));
+    await t.pump();
+    expect(got!.right, isFalse);
+    expect(got!.mc, 'MC2');
+    expect(find.textContaining('less than 1/3'), findsOneWidget);
+  });
+
+  testWidgets('the app opens on the chapter map', (t) async {
+    await t.pumpWidget(const NumbersApp());
+    expect(find.text('Numbers'), findsOneWidget);
+    expect(find.text('Multiples & factors'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('problemW')));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Two frogs'), findsWidgets);
+  });
+}
