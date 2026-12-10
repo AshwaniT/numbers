@@ -177,6 +177,7 @@ void main() {
       appLanguage = AppLanguage.en;
       expect([for (var n = 1; n <= 10; n++) 'F$n'].every((id) => stories[id]!.explore != null), isTrue);
       expect([for (var n = 1; n <= 8; n++) 'D$n'].every((id) => stories[id]!.explore != null), isTrue);
+      expect(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'M5', 'M6'].every((id) => stories[id]!.explore != null), isTrue);
     });
 
     test('F6-F9 explores match their problems', () {
@@ -248,6 +249,36 @@ void main() {
       final d8 = stories['D8']!.explore!();
       expect(d8[0].lineTarget, d(276, 2));
       expect(d8[1].options[d8[1].answer], '2.8');
+    });
+
+    test('Percent explores match their problems', () {
+      Fraction w(int n) => Fraction(n, 1);
+      final p1 = stories['P1']!.explore!();
+      expect([p1[0].gridTarget, p1[1].gridTarget], [18 * 5, 40 * 2]);
+      expect(p1[2].answer, 0);
+      final p2 = stories['P2']!.explore!();
+      expect([p2[0].gridTarget, p2[1].gridTarget], [50, 10]);
+      expect(p2[2].options[p2[2].answer], '₹200');
+      expect(p2[2].optionMc, {1: 'MC9'});
+      final p3 = stories['P3']!.explore!();
+      expect(p3[0].gridTarget, 35);
+      expect(p3[1].value, w(200 * 35 ~/ 100));
+      final p4 = stories['P4']!.explore!();
+      expect([p4[0].counters, p4[0].counterTarget], [40, 10]);
+      expect(p4[1].optionMc, {1: 'MC9'});
+      final m5 = stories['M5']!.explore!();
+      expect(m5[0].gridTarget, 10);
+      expect(m5[2].value, w(250 - 250 ~/ 10));
+      expect(m5[2].typedMc[w(240)], 'MC9');
+      final p5 = stories['P5']!.explore!();
+      expect(p5[0].barTargets, [Fraction(3, 4)]);
+      expect([p5[1].value, p5[2].value], [w(25), w(75)]);
+      final p6 = stories['P6']!.explore!();
+      expect([p6[0].gridTarget, p6[0].grids], [110, 2]);
+      expect(p6[1].optionMc, {1: 'MC10'});
+      final m6 = stories['M6']!.explore!();
+      expect(m6[0].gridTarget, 5);
+      expect(m6[1].value, w(200 + 200 * 5 ~/ 100));
     });
 
     test('F2 explore: 3/4 vs 3/8, then "the same" is MC13', () {

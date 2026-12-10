@@ -574,3 +574,283 @@ List<Question> exploreD8() => [
         '2.76 किग्रा लगभग 3 किग्रा है। दशमलव हटा देना (2 किग्रा) पूर्णांकन नहीं है।'),
   ),
 ];
+
+// -------------------------------------------------------------- Percent
+
+/// P1: Riya 18 of 20, Aman 40 of 50. Different totals: who did better?
+List<Question> exploreP1() => [
+  Question(
+    prompt: tr('Riya scored 18 out of 20. Each of her 20 marks is worth 5 squares of the 100. Shade her score.',
+        'रिया ने 20 में से 18 पाए। उसका हर अंक 100 में से 5 खानों के बराबर है। उसका स्कोर रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 90,
+    readout: NumForm.percent,
+    hints: [
+      tr('18 marks × 5 squares each.', '18 अंक × हर एक के 5 खाने।'),
+      tr('That is 90 squares: 9 columns.', 'यह 90 खाने हैं: 9 स्तंभ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Aman scored 40 out of 50. Each of his 50 marks is worth 2 squares. Shade his score.',
+        'अमन ने 50 में से 40 पाए। उसका हर अंक 2 खानों के बराबर है। उसका स्कोर रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 80,
+    readout: NumForm.percent,
+    hints: [
+      tr('40 marks × 2 squares each.', '40 अंक × हर एक के 2 खाने।'),
+      tr('That is 80 squares: 8 columns.', 'यह 80 खाने हैं: 8 स्तंभ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('Now both scores are out of 100. Who did better?', 'अब दोनों स्कोर 100 में से हैं। किसने बेहतर किया?'),
+    kind: QKind.choice,
+    visual: GridVisual([90, 80], labels: [tr('Riya', 'रिया'), tr('Aman', 'अमन')]),
+    options: [
+      tr('Riya: 90 out of 100 beats 80', 'रिया: 100 में से 90, 80 से ज़्यादा'),
+      tr('Aman: he got 40 marks, Riya only 18', 'अमन: उसके 40 अंक, रिया के सिर्फ़ 18'),
+      tr('They did the same', 'दोनों बराबर'),
+    ],
+    answer: 0,
+    hints: [
+      tr('Count the shaded squares on each grid.', 'हर ग्रिड के रंगे खाने गिनो।'),
+      tr('Aman had more marks, but his test had more marks too.', 'अमन के अंक ज़्यादा, पर उसकी परीक्षा भी बड़ी थी।'),
+    ],
+    explain: tr('Riya got 90% and Aman 80%. Out of 100, the totals are the same, so we can compare.',
+        'रिया 90%, अमन 80%। 100 में से कुल बराबर है, इसलिए तुलना हो सकती है।'),
+  ),
+];
+
+/// P2: a sale sign says 50% off. How much is that?
+List<Question> exploreP2() => [
+  Question(
+    prompt: tr('Shade 50% of the grid. How much of the grid is it?', 'ग्रिड का 50% रंगो। ग्रिड का कितना हिस्सा है?'),
+    kind: QKind.shadeGrid,
+    gridTarget: 50,
+    readout: NumForm.percent,
+    hints: [
+      tr('50% is 50 squares of 100.', '50% = 100 में से 50 खाने।'),
+      tr('That is 5 of the 10 columns.', 'यह 10 में से 5 स्तंभ है।'),
+    ],
+    explain: tr('50 of 100 squares is exactly half the grid.', '100 में से 50 खाने ठीक आधी ग्रिड है।'),
+  ),
+  Question(
+    prompt: tr('Now shade 10%.', 'अब 10% रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 10,
+    readout: NumForm.percent,
+    hints: [
+      tr('10% is 10 squares.', '10% = 10 खाने।'),
+      tr('That is one full column.', 'यानी एक पूरा स्तंभ।'),
+    ],
+    explain: tr('10% is one column: a tenth of the grid.', '10% एक स्तंभ है: ग्रिड का दसवाँ हिस्सा।'),
+  ),
+  Question(
+    prompt: tr('A ₹400 shirt is 50% off. How much comes off?', '₹400 की कमीज़ पर 50% छूट। कितना कम होगा?'),
+    kind: QKind.choice,
+    visual: const MoneyVisual(tags: [('50% off', 40000)]),
+    options: ['₹200', '₹50', '₹350'],
+    answer: 0,
+    optionMc: const {1: 'MC9'},
+    hints: [
+      tr('50% is half of the whole.', '50% पूरे का आधा है।'),
+      tr('Half of ₹400?', '₹400 का आधा?'),
+    ],
+    explain: tr('50% is half, so half of ₹400 comes off: ₹200.', '50% आधा है, तो ₹400 का आधा कम होगा: ₹200।'),
+  ),
+];
+
+/// P3: 35% quickly, in your head.
+List<Question> exploreP3() => [
+  Question(
+    prompt: tr('Build 35%: shade 3 columns of 10%, then half a column for 5%.', '35% बनाओ: 10% के 3 स्तंभ रंगो, फिर 5% के लिए आधा स्तंभ।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 35,
+    readout: NumForm.percent,
+    hints: [
+      tr('Use the "10 at a time" button for the columns.', 'स्तंभों के लिए "10 एक साथ" बटन लो।'),
+      tr('3 columns is 30. 5 more squares make 35.', '3 स्तंभ = 30। 5 खाने और = 35।'),
+    ],
+    explain: tr('35% = 10% + 10% + 10% + 5%.', '35% = 10% + 10% + 10% + 5%।'),
+  ),
+  typed(
+    tr('10% of ₹200 is ₹20, and 5% is half of that. So 35% of ₹200 = ?', '₹200 का 10% = ₹20, और 5% उसका आधा। तो ₹200 का 35% = ?'),
+    Fraction(70, 1),
+    prefix: '₹',
+    mc: {Fraction(35, 1): 'MC9'},
+    visual: const GridVisual([35]),
+    hints: [
+      tr('3 lots of 10%: ₹20 + ₹20 + ₹20.', '10% के 3 गुना: ₹20 + ₹20 + ₹20।'),
+      tr('5% is ₹10. Add it on.', '5% = ₹10। उसे जोड़ो।'),
+    ],
+    explain: tr('₹20 + ₹20 + ₹20 + ₹10 = ₹70. No counting squares needed!', '₹20 + ₹20 + ₹20 + ₹10 = ₹70। खाने गिनने की ज़रूरत नहीं!'),
+  ),
+];
+
+/// P4: 25% of the class is 10, 25% of the school is 200.
+List<Question> exploreP4() => [
+  Question(
+    prompt: tr('The class has 40 children. 25% is one of 4 equal groups. Find 25% of the class.',
+        'कक्षा में 40 बच्चे हैं। 25% = 4 बराबर समूहों में से एक। कक्षा का 25% निकालो।'),
+    kind: QKind.counters,
+    counters: 40,
+    counterTarget: 10,
+    hints: [
+      tr('Make 4 equal groups.', '4 बराबर समूह बनाओ।'),
+      tr('Take 1 group: 40 ÷ 4.', '1 समूह लो: 40 ÷ 4।'),
+    ],
+  ),
+  Question(
+    prompt: tr('The school has 800 children. Is 25% of the school also 10 children?', 'स्कूल में 800 बच्चे हैं। क्या स्कूल का 25% भी 10 बच्चे हैं?'),
+    kind: QKind.choice,
+    proof: BarsVisual([(Fraction(1, 4), 4), (Fraction(1, 4), 4)], labels: [tr('Class: 40', 'कक्षा: 40'), tr('School: 800', 'स्कूल: 800')], widths: const [0.2, 1]),
+    options: [
+      tr('No: 25% of 800 is 200', 'नहीं: 800 का 25% = 200'),
+      tr('Yes: 25% is always 10', 'हाँ: 25% हमेशा 10 है'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC9'},
+    hints: [
+      tr('25% is a quarter of the whole. Which whole?', '25% पूरे का चौथाई है। कौन सा पूरा?'),
+      tr('800 ÷ 4 = ?', '800 ÷ 4 = ?'),
+    ],
+    explain: tr('25% is a quarter of whatever the whole is. A quarter of 40 is 10; a quarter of 800 is 200.',
+        '25% पूरे का चौथाई है, पूरा चाहे जो हो। 40 का चौथाई 10; 800 का चौथाई 200।'),
+  ),
+];
+
+/// M5: a ₹250 toy is 10% off; the shopkeeper takes off ₹10.
+List<Question> exploreM5() => [
+  Question(
+    prompt: tr('The whole grid is the ₹250 price. Shade 10% of it.', 'पूरी ग्रिड ₹250 की कीमत है। उसका 10% रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 10,
+    readout: NumForm.percent,
+    hints: [
+      tr('10% is one column.', '10% एक स्तंभ है।'),
+      tr('That is 1 of 10 equal columns.', 'यह 10 बराबर स्तंभों में से 1 है।'),
+    ],
+    explain: tr('One column is a tenth of the grid, so 10% is a tenth of the price.', 'एक स्तंभ ग्रिड का दसवाँ है, तो 10% कीमत का दसवाँ है।'),
+  ),
+  Question(
+    prompt: tr('The shopkeeper took off ₹10. Is that right?', 'दुकानदार ने ₹10 घटाए। क्या यह सही है?'),
+    kind: QKind.choice,
+    visual: const MoneyVisual(tags: [('10% off', 25000)]),
+    options: [
+      tr('No: 10% of ₹250 is ₹25', 'नहीं: ₹250 का 10% = ₹25'),
+      tr('Yes: 10% means ₹10', 'हाँ: 10% मतलब ₹10'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC9'},
+    hints: [
+      tr('10% is a tenth of the price.', '10% कीमत का दसवाँ है।'),
+      tr('₹250 ÷ 10 = ?', '₹250 ÷ 10 = ?'),
+    ],
+    explain: tr('10% of ₹250 is ₹25. ₹10 would only be right for a ₹100 toy.', '₹250 का 10% = ₹25। ₹10 सिर्फ़ ₹100 के खिलौने पर सही होता।'),
+  ),
+  typed(
+    tr('So what should the toy cost? ₹250 − ₹25 = ?', 'तो खिलौना कितने का होना चाहिए? ₹250 − ₹25 = ?'),
+    Fraction(225, 1),
+    prefix: '₹',
+    mc: {Fraction(240, 1): 'MC9'},
+    hints: [
+      tr('Take the discount away from the price.', 'कीमत में से छूट घटाओ।'),
+      tr('₹250 − ₹20 = ₹230, then ₹5 less.', '₹250 − ₹20 = ₹230, फिर ₹5 कम।'),
+    ],
+    explain: tr('₹250 − ₹25 = ₹225. The shopkeeper charged ₹240: ₹15 too much!', '₹250 − ₹25 = ₹225। दुकानदार ने ₹240 लिए: ₹15 ज़्यादा!'),
+  ),
+];
+
+/// P5: 3 of 4 battery bars. What percent is left?
+List<Question> exploreP5() => [
+  Question(
+    prompt: tr('The battery has 4 equal bars. Shade the 3 that are full.', 'बैटरी में 4 बराबर बार हैं। जो 3 भरे हैं, उन्हें रंगो।'),
+    kind: QKind.shadeBar,
+    barCuts: const [4],
+    barTargets: [Fraction(3, 4)],
+    hints: [
+      tr('Tap 3 of the 4 pieces.', '4 में से 3 टुकड़े दबाओ।'),
+      tr('3 full, 1 empty.', '3 भरे, 1 खाली।'),
+    ],
+  ),
+  typed(
+    tr('A full battery is 100%. What percent is each bar?', 'पूरी बैटरी 100% है। हर बार कितना प्रतिशत है?'),
+    Fraction(25, 1),
+    suffix: '%',
+    visual: BarsVisual([(Fraction(3, 4), 4)]),
+    hints: [
+      tr('Share 100% into 4 equal bars.', '100% को 4 बराबर बार में बाँटो।'),
+      tr('100 ÷ 4 = ?', '100 ÷ 4 = ?'),
+    ],
+  ),
+  typed(
+    tr('So 3 bars = ?%', 'तो 3 बार = ?%'),
+    Fraction(75, 1),
+    suffix: '%',
+    mc: {Fraction(3, 1): 'MC9'},
+    visual: BarsVisual([(Fraction(3, 4), 4)]),
+    hints: [
+      tr('Each bar is 25%.', 'हर बार 25% है।'),
+      tr('25% + 25% + 25% = ?', '25% + 25% + 25% = ?'),
+    ],
+    explain: tr('3/4 = 75/100 = 75%.', '3/4 = 75/100 = 75%।'),
+  ),
+];
+
+/// P6: "Give 110%!" Is more than 100% possible?
+List<Question> exploreP6() => [
+  Question(
+    prompt: tr('One grid is 100%. Shade 110%: fill the first grid, then keep going on the second.',
+        'एक ग्रिड 100% है। 110% रंगो: पहली ग्रिड भरो, फिर दूसरी पर आगे बढ़ो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 110,
+    grids: 2,
+    readout: NumForm.percent,
+    hints: [
+      tr('100% fills the whole first grid.', '100% से पूरी पहली ग्रिड भरती है।'),
+      tr('Then 10% more: one column on the second grid.', 'फिर 10% और: दूसरी ग्रिड पर एक स्तंभ।'),
+    ],
+  ),
+  Question(
+    prompt: tr('So can something be more than 100%?', 'तो क्या कुछ 100% से ज़्यादा हो सकता है?'),
+    kind: QKind.choice,
+    visual: const GridVisual([100, 10], labels: ['100%', '10%']),
+    options: [
+      tr('Yes: one whole and 10% more', 'हाँ: एक पूरा और 10% और'),
+      tr('No: 100% is the most', 'नहीं: 100% ही सबसे ज़्यादा है'),
+    ],
+    answer: 0,
+    optionMc: const {1: 'MC10'},
+    hints: [
+      tr('Look at your two grids.', 'अपनी दोनों ग्रिड देखो।'),
+      tr('100% is one whole. Can you have more than one whole?', '100% एक पूरा है। क्या एक से ज़्यादा पूरे हो सकते हैं?'),
+    ],
+    explain: tr('110% is one whole and a tenth more. A plant 110% of last year\'s height grew a little taller.',
+        '110% = एक पूरा और दसवाँ हिस्सा और। जो पौधा पिछले साल का 110% है, वह थोड़ा और बढ़ गया।'),
+  ),
+];
+
+/// M6: ₹200 in a bank that adds 5% a year.
+List<Question> exploreM6() => [
+  Question(
+    prompt: tr('The whole grid is your ₹200. Shade the 5% the bank adds.', 'पूरी ग्रिड तुम्हारे ₹200 हैं। बैंक जो 5% जोड़ता है, वह रंगो।'),
+    kind: QKind.shadeGrid,
+    gridTarget: 5,
+    readout: NumForm.percent,
+    hints: [
+      tr('5% is 5 squares of 100.', '5% = 100 में से 5 खाने।'),
+      tr('Half a column.', 'आधा स्तंभ।'),
+    ],
+    explain: tr('Each square is ₹200 ÷ 100 = ₹2, so 5 squares are ₹10.', 'हर खाना ₹200 ÷ 100 = ₹2, तो 5 खाने = ₹10।'),
+  ),
+  typed(
+    tr('The bank adds ₹10. How much do you have after one year?', 'बैंक ₹10 जोड़ता है। एक साल बाद तुम्हारे पास कितने?'),
+    Fraction(210, 1),
+    prefix: '₹',
+    mc: {Fraction(205, 1): 'MC9'},
+    hints: [
+      tr('You keep your ₹200, and the extra is added on top.', 'तुम्हारे ₹200 रहते हैं, और ऊपर से जुड़ता है।'),
+      tr('₹200 + ₹10 = ?', '₹200 + ₹10 = ?'),
+    ],
+    explain: tr('₹200 + ₹10 = ₹210. Next year, 5% of ₹210 is a little more than ₹10!', '₹200 + ₹10 = ₹210। अगले साल ₹210 का 5% ₹10 से थोड़ा ज़्यादा होगा!'),
+  ),
+];

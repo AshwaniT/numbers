@@ -89,16 +89,16 @@ final List<Misconception> _all = [
     () => tr('Thinks a percent is a fixed amount, whatever the whole',
         'सोचता है कि प्रतिशत हमेशा एक तय मात्रा है, पूरा चाहे कुछ भी हो'),
     () => tr(
-        'A percent depends on the whole. 50% of a small bar is less than 25% of a big bar.',
-        'प्रतिशत पूरे पर निर्भर करता है। छोटी पट्टी का 50% बड़ी पट्टी के 25% से कम हो सकता है।'),
+        'A percent is a share of the whole, not a fixed number. 10% of something big is more than 10% of something small. Find the whole first.',
+        'प्रतिशत पूरे का हिस्सा है, कोई तय संख्या नहीं। बड़ी चीज़ का 10% छोटी चीज़ के 10% से ज़्यादा है। पहले पूरा देखो।'),
   ),
   Misconception(
     'MC10',
     () => tr('Thinks a percent can\'t be more than 100%',
         'सोचता है कि प्रतिशत 100% से ज़्यादा नहीं हो सकता'),
     () => tr(
-        '150% is one full bar and half of another. More than the whole is fine!',
-        '150% = एक पूरी पट्टी और दूसरी की आधी। पूरे से ज़्यादा भी हो सकता है!'),
+        '100% is one whole. Past 100%, you fill the whole and start a second one. More than the whole is fine!',
+        '100% एक पूरा है। 100% के बाद पूरा भरता है और दूसरा शुरू होता है। पूरे से ज़्यादा भी हो सकता है!'),
   ),
   Misconception(
     'MC11',
