@@ -184,9 +184,17 @@ definitions it is not "collected".
   `https://play.google.com/apps/internaltest/4701451096947248082`.
 - Until setup is complete and Google reviews the app, testers see it as
   "com.ashwanit.numbers (unreviewed)".
-- Next: store listing, App content declarations (privacy policy gist
-  needed), then Closed testing with 12+ testers for 14 days, then
-  Production.
+- 12 Dec 2026: default store listing text saved as a draft, English
+  (en-IN) and Hindi (hi-IN). App content saved: Ads (none), Sign in
+  details (nothing restricted), Advertising ID (no), Government (no),
+  Financial features (none), Health (none). Data safety answered (no
+  data collected or shared) and saved as a draft.
+- Still to do: upload icon, feature graphic and screenshots; content
+  rating questionnaire (IARC terms); Target audience (needs the rating
+  first); Privacy policy URL (gist), then submit Data safety. Release 1
+  has the app-bar title cut off on small phones (fixed in 83b8f07), so
+  the next upload should be 1.0.1 (version code 2).
+- Then Closed testing with 12+ testers for 14 days, then Production.
 
 ## Signing
 
