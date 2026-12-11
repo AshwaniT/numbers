@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
     final p = s.progress;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Numbers'),
+        title: const Text('Interactive Maths'),
         leading: Padding(
           padding: const EdgeInsets.all(6),
           child: InkWell(

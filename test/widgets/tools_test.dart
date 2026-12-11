@@ -210,7 +210,7 @@ void main() {
 
   testWidgets('the app opens on the chapter map', (t) async {
     await t.pumpWidget(const NumbersApp());
-    expect(find.text('Numbers'), findsOneWidget);
+    expect(find.text('Interactive Maths'), findsOneWidget);
     expect(find.text('Multiples & factors'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('problemW')));
     await t.pumpAndSettle();

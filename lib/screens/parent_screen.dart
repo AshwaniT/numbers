@@ -139,8 +139,8 @@ class _ParentScreenState extends State<ParentScreen> {
           },
         ),
         const SizedBox(height: 12),
-        Text(tr('Numbers works fully offline. No account, ads, network or data collection.',
-            'Numbers पूरी तरह ऑफ़लाइन है। कोई खाता, विज्ञापन, नेटवर्क या डेटा संग्रह नहीं।'), style: text.bodySmall),
+        Text(tr('Interactive Maths works fully offline. No account, ads, network or data collection.',
+            'Interactive Maths पूरी तरह ऑफ़लाइन है। कोई खाता, विज्ञापन, नेटवर्क या डेटा संग्रह नहीं।'), style: text.bodySmall),
       ],
     );
   }

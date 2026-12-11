@@ -1,13 +1,13 @@
-# Numbers privacy policy
+# Interactive Maths privacy policy
 
-Last updated: 10 December 2026
+Last updated: 12 December 2026
 
-Numbers is a maths learning app for children: fractions, decimals, percent,
+Interactive Maths is a maths learning app for children: fractions, decimals, percent,
 multiples and money. It is built to collect nothing.
 
 ## What the app collects
 
-**Nothing.** Numbers does not collect, store on any server, share or sell
+**Nothing.** Interactive Maths does not collect, store on any server, share or sell
 any personal or usage information.
 
 - The app has **no internet permission**. It cannot send anything off the
@@ -42,12 +42,12 @@ only asks it to speak on-screen text; it does not record or listen.
 
 This file is not included in Android's cloud backup. A parent can reset a
 player's progress in the **Parent area**. Everything is deleted when the
-app is uninstalled, or with **Android Settings → Apps → Numbers → Storage →
+app is uninstalled, or with **Android Settings → Apps → Interactive Maths → Storage →
 Clear storage**.
 
 ## Children
 
-Numbers is designed for children. The developer collects no information
+Interactive Maths is designed for children. The developer collects no information
 from anyone, including children: what is listed above stays on the phone
 and is never sent to the developer or anyone else.
 

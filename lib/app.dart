@@ -38,7 +38,7 @@ class _NumbersAppState extends State<NumbersApp> {
           // Questions, hints and screens follow the current player.
           appLanguage = _session.language;
           return MaterialApp(
-            title: 'Numbers',
+            title: 'Interactive Maths',
             debugShowCheckedModeBanner: false,
             theme: _theme,
             home: child,

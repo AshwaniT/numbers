@@ -2,20 +2,20 @@
 
 Everything the Play Console asks for, ready to copy. Graphics are in
 `docs/play/`. The app bundle to upload is
-`release/Numbers-<version>-play.aab` (currently 1.0.0, version code 1).
+`release/InteractiveMaths-<version>-play.aab` (currently 1.0.0, version code 1).
 
 ## App details (Create app)
 
 | Field | Value |
 |---|---|
-| App name | Numbers |
+| App name | Interactive Maths |
 | Default language | English (India) – en-IN |
 | App or game | App |
 | Free or paid | Free |
 | Package name (set by the bundle) | `com.ashwanit.numbers` |
 
-The name "Numbers" alone may already be taken on Play. If Play refuses it,
-use **Numbers: Fractions & Percent**.
+If Play refuses the name, use **Interactive Maths: Fractions & %**.
+The package name stays `com.ashwanit.numbers` (users never see it).
 
 ## Store listing
 
@@ -25,7 +25,7 @@ use **Numbers: Fractions & Percent**.
 
 **Full description**:
 
-> Numbers helps children understand fractions, decimals and percent by
+> Interactive Maths helps children understand fractions, decimals and percent by
 > solving real problems first, in English or Hindi.
 >
 > Every chapter starts with a problem: "3 rotis for 4 children, how much
@@ -68,7 +68,7 @@ Short description:
 
 Full description:
 
-> नंबर्स बच्चों को पहले असली सवाल हल करके भिन्न, दशमलव और प्रतिशत
+> इंटरैक्टिव मैथ्स बच्चों को पहले असली सवाल हल करके भिन्न, दशमलव और प्रतिशत
 > समझाता है, अंग्रेज़ी या हिन्दी में।
 >
 > हर अध्याय एक सवाल से शुरू होता है: "4 बच्चों के लिए 3 रोटियाँ, हर एक
@@ -177,7 +177,7 @@ definitions it is not "collected".
 
 ## Signing
 
-Numbers reuses the **Spike Abacus upload key**:
+Interactive Maths reuses the **Spike Abacus upload key**:
 `C:\Users\astiw\spike_abacus_keys\spike_abacus_release.jks` (alias
 `spike_abacus`). `android/key.properties` (git-ignored) is a copy of
 `spike_abacus_keys/key.properties`. Google allows one upload key for
@@ -195,7 +195,7 @@ flutter build appbundle --release --target-platform android-arm,android-arm64 --
 ```
 
 Then copy `build/app/outputs/bundle/release/app-release.aab` to
-`release/Numbers-<version>-play.aab`.
+`release/InteractiveMaths-<version>-play.aab`.
 
 Flutter then prints "failed to strip debug symbols" and exits with code 1.
 That is expected: `debugSymbolLevel = "NONE"` leaves the symbols file out
