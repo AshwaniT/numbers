@@ -24,7 +24,9 @@ class HomeScreen extends StatelessWidget {
     final p = s.progress;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Interactive Maths'),
+        // Shrinks to fit beside the streak and stars on small phones.
+        titleSpacing: 8,
+        title: const FittedBox(fit: BoxFit.scaleDown, child: Text('Interactive Maths')),
         leading: Padding(
           padding: const EdgeInsets.all(6),
           child: InkWell(
