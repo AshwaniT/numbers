@@ -175,6 +175,19 @@ definitions it is not "collected".
    row.
 3. **Production**: public on the Play Store, after Google's review.
 
+## Status
+
+- 12 Dec 2026: app **Interactive Maths** created in the learningapps
+  developer account (package `com.ashwanit.numbers`, English en-IN, app,
+  free). Internal testing release **1 (1.0.0)** published to the
+  **Family testers** list (17 people). Testers join through
+  `https://play.google.com/apps/internaltest/4701451096947248082`.
+- Until setup is complete and Google reviews the app, testers see it as
+  "com.ashwanit.numbers (unreviewed)".
+- Next: store listing, App content declarations (privacy policy gist
+  needed), then Closed testing with 12+ testers for 14 days, then
+  Production.
+
 ## Signing
 
 Interactive Maths reuses the **Spike Abacus upload key**:
