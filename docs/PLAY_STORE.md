@@ -233,3 +233,10 @@ fine to upload (Spike Abacus builds the same way).
    number after `+` must go up on every upload.
 2. Build the AAB (above).
 3. Play Console → Internal testing → Create new release → upload the AAB.
+- 12 Dec 2026 (later): category Education, store contact email set,
+  listing saved with graphics (AI asset declaration: not labelled).
+  Closed testing - Alpha: all countries, Family testers, feedback to
+  the contact email. Built 1.0.1 (2) with the title fix:
+  `release/InteractiveMaths-1.0.1-play.aab`. A new personal account's
+  first review must include a closed testing release, so Send app for
+  review stays locked until that release is created.
