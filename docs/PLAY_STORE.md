@@ -118,7 +118,7 @@ The policy is `PRIVACY.md` in the repo. The repo is private, so publish it
 as a public gist (as for Spike Abacus) and paste the gist URL here and in
 the Play Console. Keep the gist in step with `PRIVACY.md`.
 
-`(gist URL)`
+`https://gist.github.com/AshwaniT/c638f5518354d99d0dcc04a4bec251d7`
 
 ## App content (Policy → App content)
 
@@ -189,9 +189,13 @@ definitions it is not "collected".
   details (nothing restricted), Advertising ID (no), Government (no),
   Financial features (none), Health (none). Data safety answered (no
   data collected or shared) and saved as a draft.
-- Still to do: upload icon, feature graphic and screenshots; content
-  rating questionnaire (IARC terms); Target audience (needs the rating
-  first); Privacy policy URL (gist), then submit Data safety. Release 1
+- 12 Dec 2026: graphics uploaded. Content rating saved (ESRB Everyone,
+  PEGI 3, USK all ages, ClassInd all ages, 3+ elsewhere). Target
+  audience 6-8 and 9-12 (Families policy; COPPA/GDPR box ticked by the
+  owner). Privacy policy gist set. Data safety saved (no data collected
+  or shared). All changes waiting in Publishing overview → Send app for
+  review.
+- Release 1
   has the app-bar title cut off on small phones (fixed in 83b8f07), so
   the next upload should be 1.0.1 (version code 2).
 - Then Closed testing with 12+ testers for 14 days, then Production.
