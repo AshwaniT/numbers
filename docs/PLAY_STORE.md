@@ -240,3 +240,5 @@ fine to upload (Spike Abacus builds the same way).
   `release/InteractiveMaths-1.0.1-play.aab`. A new personal account's
   first review must include a closed testing release, so Send app for
   review stays locked until that release is created.
+- 12 Dec 2026: closed testing release 2 (1.0.1) created; all 16 changes
+  (listing, App content, store settings, closed test) sent for review.
